@@ -1,0 +1,159 @@
+/* Solid white, the same as the hero above and the showcase wave below, so no band or seam shows. */
+.section {
+  padding: clamp(44px, 5vw, 80px) 0 clamp(24px, 3vw, 48px);
+  background: #fff;
+  color: #092f2a;
+  direction: rtl;
+  overflow: hidden;
+}
+.inner {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+.header {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 18px;
+}
+.heading {
+  position: relative;
+  padding-inline-start: 18px;
+}
+.heading::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 6px;
+  bottom: 5px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5ee1c7 0%, #16957e 100%);
+}
+.eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #3e776d;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.heading h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  margin: 0;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.45;
+}
+.titleDot {
+  align-self: center;
+  width: 9px;
+  height: 9px;
+  margin-inline-start: 2px;
+  background: linear-gradient(135deg, #52d7bf 0%, #1a9d8d 100%);
+  border-radius: 50% 50% 0 50%;
+  box-shadow: 0 0 0 5px rgba(82, 215, 191, 0.12);
+}
+/* Logos sit straight on the section: no cards, no borders, no scrollbar. Edges dissolve into the page. */
+.ribbon {
+  --s: 1;
+  --gap: clamp(56px, 5.5vw, 84px);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+}
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0 var(--gap) 0 0;
+  margin: 0;
+  list-style: none;
+}
+.item {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--lw) * var(--s) * 1px);
+  height: calc(200px * var(--s));
+}
+/* Soft contact shadow on the "ground"; it narrows and fades as the logo rises. */
+.item::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(16px * var(--s));
+  width: calc(var(--lw) * var(--s) * 0.62px);
+  height: calc(12px * var(--s));
+  margin-left: calc(var(--lw) * var(--s) * -0.31px);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(9, 47, 42, 0.15), rgba(9, 47, 42, 0));
+  animation: ground 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.85s);
+  animation-play-state: paused;
+  pointer-events: none;
+}
+.float {
+  display: block;
+  will-change: transform;
+  animation: float 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.85s);
+  animation-play-state: paused;
+}
+.logo {
+  display: block;
+  width: calc(var(--lw) * var(--s) * 1px);
+  height: calc(var(--lh) * var(--s) * 1px);
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgba(9, 47, 42, 0.08)) drop-shadow(0 2px 3px rgba(9, 47, 42, 0.05));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Lift only, never scale: a scaled raster is what turns a crisp mark soft. */
+.item:hover .logo {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 18px 18px rgba(9, 47, 42, 0.12)) drop-shadow(0 3px 5px rgba(9, 47, 42, 0.06));
+}
+.motionRoot[data-motion-visible="true"] .item[data-logo-visible="true"] .float,
+.motionRoot[data-motion-visible="true"] .item[data-logo-visible="true"]::after {
+  animation-play-state: running;
+}
+.ribbon[data-dragging="true"] { cursor: grabbing; }
+.ribbon:focus-visible { outline: 2px solid #16957e; outline-offset: 4px; }
+@keyframes float {
+  0%, 100% { transform: translateY(6px); }
+  50% { transform: translateY(-16px); }
+}
+@keyframes ground {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.66); opacity: 0.4; }
+}
+@media (max-width: 767px) {
+  .inner { width: calc(100% - 36px); }
+  .header { margin-bottom: 10px; }
+  .heading { padding-inline-start: 14px; }
+  .heading h2 { font-size: 24px; column-gap: 7px; }
+  .eyebrow { font-size: 10px; }
+  .ribbon { --s: 0.62; --gap: 40px; mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%); }
+}
+/* Without motion the logos settle into a calm, centred wall, so none are hidden off-screen. */
+@media (prefers-reduced-motion: reduce) {
+  .ribbon { mask-image: none; -webkit-mask-image: none; }
+  .track { width: auto; animation: none; }
+  .group { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 8px; padding: 0; }
+  .group[aria-hidden="true"] { display: none; }
+  .float, .item::after { animation: none; }
+  .logo { transition: none; }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "width": 1440,
+    "box": {
+      "y": 247.234375,
+      "width": 1440,
+      "height": 541.125
+    },
+    "waveReady": "true",
+    "overflow": false,
+    "errors": [],
+    "failures": []
+  },
+  {
+    "width": 390,
+    "box": {
+      "y": 176.5,
+      "width": 390,
+      "height": 742.421875
+    },
+    "waveReady": "true",
+    "overflow": false,
+    "errors": [],
+    "failures": []
+  },
+  {
+    "width": 800,
+    "box": {
+      "y": 137.796875,
+      "width": 800,
+      "height": 300.15625
+    },
+    "waveReady": "true",
+    "overflow": false,
+    "errors": [],
+    "failures": []
+  },
+  {
+    "width": 1024,
+    "box": {
+      "y": 176.09375,
+      "width": 1024,
+      "height": 384.09375
+    },
+    "waveReady": "true",
+    "overflow": false,
+    "errors": [],
+    "failures": []
+  },
+  {
+    "width": 1920,
+    "box": {
+      "y": 301,
+      "width": 1920,
+      "height": 659.6875
+    },
+    "waveReady": "true",
+    "overflow": false,
+    "errors": [],
+    "failures": []
+  },
+  {
+    "width": 320,
+    "box": {
+      "y": 145,
+      "width": 320,
+      "height": 731.921875
+    },
+    "waveReady": "true",
+    "overflow": false,
+    "errors": [],
+    "failures": []
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "routes": [
+    {
+      "route": "/portfolio/restaurant-pos",
+      "status": 200,
+      "province": "کابل",
+      "payload": true,
+      "whatsapp": true,
+      "reset": true
+    },
+    {
+      "route": "/portfolio/supermarket-management-system",
+      "status": 200,
+      "province": "کابل",
+      "payload": true,
+      "whatsapp": true,
+      "reset": true
+    },
+    {
+      "route": "/portfolio/warehouse-management-system",
+      "status": 200,
+      "province": "کابل",
+      "payload": true,
+      "whatsapp": true,
+      "reset": true
+    },
+    {
+      "route": "/portfolio/logistics-management-system",
+      "status": 200,
+      "province": "کابل",
+      "payload": true,
+      "whatsapp": true,
+      "reset": true
+    },
+    {
+      "route": "/portfolio/travel-agency-system",
+      "status": 200,
+      "province": "کابل",
+      "payload": true,
+      "whatsapp": true,
+      "reset": true
+    },
+    {
+      "route": "/portfolio/attendance-system",
+      "status": 200,
+      "province": "کابل",
+      "payload": true,
+      "whatsapp": true,
+      "reset": true
+    },
+    {
+      "route": "/portfolio/fuel-station-management-system",
+      "status": 200,
+      "province": "کابل",
+      "payload": true,
+      "whatsapp": true,
+      "reset": true
+    },
+    {
+      "route": "/portfolio/tailoring-management-system",
+      "status": 200,
+      "province": "کابل",
+      "payload": true,
+      "whatsapp": true,
+      "reset": true
+    },
+    {
+      "route": "/accounting-software",
+      "status": 200,
+      "province": "کابل",
+      "payload": true,
+      "whatsapp": true,
+      "reset": true
+    },
+    {
+      "route": "/oil-and-gas-software",
+      "status": 200,
+      "province": "کابل",
+      "payload": true,
+      "whatsapp": true,
+      "reset": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "mapWidth": 286,
+      "zoom3": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "mapWidth": 356,
+      "zoom3": true,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "mapWidth": 734,
+      "zoom3": true,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "mapWidth": 547,
+      "zoom3": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "mapWidth": 668,
+      "zoom3": true,
+      "overflow": false
+    }
+  ],
+  "checks": [
+    "No request without province; outside-form select focused; click commits; hover/arrow navigation does not overwrite; Enter commits",
+    "iPhone touch selection and zoom preserve selection"
+  ],
+  "errors": []
+}

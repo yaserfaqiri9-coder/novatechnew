@@ -1,0 +1,197 @@
+/*
+ * Team band, laid out on a 1280px-wide reference: the dark band runs between two
+ * matching waves 747px apart, each carrying a ribbon on its right half. The
+ * mosaic (540 x 480) sits on the start side, the note (417px) on the other.
+ * Type follows the other home sections: IranYekan heavy/light heading.
+ */
+.section {
+  --team-ink: var(--brand-band);
+  --team-tile: #0f0099;
+  position: relative;
+  margin-block: clamp(1.5rem, 3vw, 2.5rem) 0;
+  color: #fff;
+  direction: rtl;
+}
+
+.wave {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 230;
+}
+
+.waveBottom {
+  margin-top: -23px;
+}
+
+.band {
+  position: relative;
+  /* Tucked 1px under the top wave so its anti-aliased edge leaves no line. */
+  margin-top: -1px;
+  padding-top: 74px;
+  background: var(--team-ink);
+  /* The gloss spans both waves (1280:230, so 18vw tall; the navy never reaches
+     their outer 1.5vw) for one continuous light across the band. */
+  --gloss-top: -17.5vw;
+  --gloss-bottom: calc(23px - 17.5vw);
+}
+
+/* No stacking context on the band itself: the gloss must blend with the waves
+   as well, or it lands a shade lighter on the band than on them. Lifting the
+   layer instead keeps it over both waves. */
+.band::before {
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 540fr) minmax(0, 417fr);
+  gap: 67px;
+  width: min(1024px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* ---- mosaic ---- */
+.mosaic {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 540 / 480;
+}
+
+.tile {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--team-tile);
+}
+
+/* Each portrait holds the tile for a third of the cycle, cross-fading into the next. */
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: team-fade var(--cycle) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes team-fade {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  33.4% { opacity: 1; }
+  41% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* ---- note ---- */
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: center;
+}
+
+/* Same heading as the other home sections: a mint bar, a small eyebrow and a
+   heavy/light title, recoloured for the dark band. */
+.heading {
+  position: relative;
+  padding-inline-start: 18px;
+  margin-bottom: 22px;
+}
+
+.heading::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 45%) 100%);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #edecf5;
+  font-family: IranYekanBold, sans-serif;
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.title :global(.light) {
+  color: #ffffffd9;
+}
+
+.text {
+  margin: 0;
+  color: #ffffffc7;
+  font-family: IranYekanRegular, sans-serif;
+  font-size: 15px;
+  line-height: 2.1;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  margin-top: 32px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand-band-deep);
+  font-family: IranYekanBold, sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color .3s ease, transform .3s ease;
+}
+
+.button:hover {
+  background: #edecf5;
+  transform: translateY(-2px);
+}
+
+.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    width: min(540px, calc(100% - 32px));
+  }
+
+  .band {
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  .waveBottom {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo { animation: none; }
+  .photo:first-child { opacity: 1; }
+  .button { transition: none; }
+  .button:hover { transform: none; }
+}

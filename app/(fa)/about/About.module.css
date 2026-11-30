@@ -1,0 +1,834 @@
+/* About page, on top of SitePage.module.css: an editorial layout in the site's
+   ink + mint language, built around two photos of the Herat office. */
+.page {
+  --deep: var(--brand-deep, #143d35);
+  --surface: var(--brand-surface, #f3fbf8);
+}
+
+/* ---- hero ------------------------------------------------------------------ */
+.hero {
+  padding: clamp(2rem, 4vw, 3rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+}
+
+/* Short centred heading above the photo: small eyebrow, title, a one-sentence
+   lead with the company facts and a row of scope chips. */
+.heroHead {
+  max-width: 40rem;
+  margin: 0 auto clamp(1.75rem, 3.5vw, 2.5rem);
+  text-align: center;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .9rem;
+  padding: .3rem .9rem;
+  border-radius: 999px;
+  background: #e6f7f3;
+  color: var(--link);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.heroEyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.heroTitle {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -.03em;
+}
+
+.heroTitle span {
+  color: var(--link);
+}
+
+.heroLead {
+  max-width: 32rem;
+  margin: .75rem auto 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 2;
+  text-wrap: balance;
+}
+
+.heroLead a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgb(84 220 198 / 70%);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: color .25s var(--ease);
+}
+
+.heroLead a:hover {
+  color: var(--link);
+}
+
+.heroScope {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heroScope li {
+  padding: .3rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.heroFigure {
+  position: relative;
+  margin: 0;
+}
+
+/* The photo frame; caption and controls sit over it from the figure. */
+.heroFrame {
+  position: relative;
+  aspect-ratio: 1687 / 932;
+  overflow: hidden;
+  border-radius: 36px 36px 10px 36px;
+  background: var(--soft);
+  box-shadow: 0 50px 100px -60px rgb(22 51 46 / 60%);
+}
+
+.heroFigure img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* A gentle ink fade at the bottom so the caption and the stats read on top. */
+.heroFrame::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(transparent, rgb(20 61 53 / 22%));
+  pointer-events: none;
+}
+
+/* Slides stack in the frame and crossfade; the active one settles from a
+   slight zoom. */
+.heroSlide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .8s var(--ease);
+}
+
+.heroSlide[data-active="true"] {
+  opacity: 1;
+}
+
+/* Zoom runs a little longer than the 3.5s interval, so it is still moving
+   when the next slide fades in. */
+.heroSlide img {
+  transform: scale(1.14);
+  transition: transform 4.2s cubic-bezier(.25, .1, .25, 1);
+}
+
+.heroSlide[data-active="true"] img {
+  transform: scale(1);
+}
+
+.heroControls {
+  position: absolute;
+  top: 1.25rem;
+  inset-inline-end: 1.25rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .3rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 86%);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -14px rgb(22 51 46 / 50%);
+}
+
+.heroControls > button {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+
+.heroControls > button:hover {
+  background: #e6f7f3;
+  color: var(--link);
+}
+
+.heroDots {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding-inline: .25rem;
+}
+
+.heroDots button {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgb(22 51 46 / 22%);
+  cursor: pointer;
+  transition: width .4s var(--ease), background-color .4s var(--ease);
+}
+
+.heroDots button[data-active="true"] {
+  width: 18px;
+  background: var(--link);
+}
+
+.heroControls button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.heroCaption {
+  position: absolute;
+  top: 1.25rem;
+  inset-inline-start: 1.25rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .95rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 86%);
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -14px rgb(22 51 46 / 50%);
+}
+
+.heroCaption svg {
+  color: var(--link);
+}
+
+/* Stats ride up over the bottom edge of the photo. */
+.stats {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(980px, calc(100% - 3rem));
+  margin: -3.25rem auto 0;
+  padding: 0;
+  border-radius: 24px 24px 8px 24px;
+  background: #fff;
+  box-shadow: 0 30px 60px -36px rgb(22 51 46 / 45%), 0 2px 10px -6px rgb(22 51 46 / 10%);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: .2rem;
+  padding: 1.4rem 1.6rem;
+}
+
+.stat + .stat {
+  border-inline-start: 1px solid var(--line);
+}
+
+.statValue {
+  margin: 0;
+  color: var(--link);
+  font-family: IranYekanFat, IranYekanBold, sans-serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.statLabel {
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.8;
+}
+
+/* ---- shared section head: title on one side, intro on the other ------------ */
+.sectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.25rem 3rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.sectionHeadText {
+  margin: 0;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 2.05;
+}
+
+/* ---- story ----------------------------------------------------------------- */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.storyFigure {
+  position: sticky;
+  top: calc(var(--site-header-height, 90px) + 1.5rem);
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: visible;
+}
+
+.storyFigure video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 32px 32px 10px 32px;
+  object-fit: cover;
+  object-position: 72% 50%;
+  box-shadow: 0 50px 90px -56px rgb(22 51 46 / 60%);
+}
+
+.storyBadge {
+  position: absolute;
+  bottom: 1.5rem;
+  inset-inline-end: -1.25rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.3rem;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.6;
+  box-shadow: 0 20px 40px -20px rgb(22 120 104 / 60%);
+}
+
+.storyBadge b {
+  font-family: IranYekanFat, IranYekanBold, sans-serif;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.step:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.stepYear {
+  color: var(--mint);
+  font-family: IranYekanFat, IranYekanBold, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+  -webkit-text-stroke: .5px var(--link);
+}
+
+.stepTitle {
+  margin: 0 0 .3rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.stepText {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 2;
+}
+
+/* ---- what we build: heading beside a ruled list of links ------------------ */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+}
+
+.splitText {
+  margin: 1.1rem 0 0;
+  color: var(--muted);
+  font-size: .93rem;
+  line-height: 2.05;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.linkRow {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 3.6rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: .93rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color .3s var(--ease);
+}
+
+.linkRow:hover {
+  color: var(--link);
+}
+
+.tag {
+  padding: .1rem .55rem;
+  border-radius: 999px;
+  background: #e6f7f3;
+  color: var(--link);
+  font-size: .7rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.linkArrow {
+  margin-inline-start: auto;
+  color: #a9c4be;
+  transition: color .3s var(--ease), transform .3s var(--ease);
+}
+
+.linkRow:hover .linkArrow {
+  color: var(--link);
+  transform: translateX(-4px);
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: auto;
+  padding-top: .9rem;
+  color: var(--link);
+  font-size: .85rem;
+  font-weight: 700;
+  transition: gap .3s var(--ease);
+}
+
+a:hover > .cardLink {
+  gap: .7rem;
+}
+
+/* ---- team ------------------------------------------------------------------ */
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The `id` on each card is the anchor the Person JSON-LD points at. */
+.member {
+  scroll-margin-top: 7rem;
+}
+
+.memberMedia {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  border-radius: 28px 28px 8px 28px;
+  background: var(--soft);
+}
+
+.memberMedia img {
+  object-fit: cover;
+  transition: transform .9s var(--ease);
+}
+
+.member:hover .memberMedia img {
+  transform: scale(1.04);
+}
+
+.memberBody {
+  padding: 1rem .35rem 0;
+}
+
+.memberName {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.memberRole {
+  margin: 0;
+  color: var(--link);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.memberLinks {
+  display: flex;
+  gap: .9rem;
+  margin: .4rem 0 0;
+  font-size: .8rem;
+}
+
+.memberLinks a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: rgb(82 107 101 / 35%);
+  text-underline-offset: 3px;
+}
+
+.memberLinks a:hover,
+.memberLinks a:focus-visible {
+  color: var(--link);
+}
+
+/* ---- portfolio + office ---------------------------------------------------- */
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.closingWork {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: clamp(1.6rem, 3vw, 2.3rem);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 30px 30px 8px 30px;
+  background: var(--mint);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .45s var(--ease);
+}
+
+.closingWork:hover {
+  transform: translateY(-4px);
+}
+
+.closingWork .cardLink {
+  color: var(--ink);
+}
+
+.closingCount {
+  position: absolute;
+  bottom: -.14em;
+  /* Physical side: the number is set dir="ltr", which would flip inline-end. */
+  left: .25em;
+  z-index: -1;
+  color: rgb(255 255 255 / 38%);
+  font-family: IranYekanFat, IranYekanBold, sans-serif;
+  font-size: clamp(7rem, 14vw, 10rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.closingTitle {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.closingText {
+  max-width: 32rem;
+  margin: 0;
+  color: #1f4d44;
+  font-size: .92rem;
+  line-height: 2;
+}
+
+.office {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.6rem, 3vw, 2.3rem);
+  border-radius: 30px 30px 8px 30px;
+  background: #fff;
+  box-shadow: var(--lift);
+}
+
+.officeTitle {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.officeList {
+  display: grid;
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.9;
+}
+
+.officeList li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.officeList a {
+  color: var(--ink);
+}
+
+.officeList a:hover {
+  color: var(--link);
+}
+
+.officeIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #eaf7f4;
+  color: var(--link);
+}
+
+.officeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: auto;
+}
+
+/* ---- FAQ (same look as ServiceFaq; kept local so the shared module does not
+   regroup CSS chunks onto every service page) ---------------------------- */
+.faqHeading {
+  position: relative;
+  margin: 0 0 .4rem;
+  padding-bottom: 1rem;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: -.02em;
+}
+
+.faqHeading::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 44px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--mint);
+}
+
+.faqList {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1.1rem;
+}
+
+.faqItem {
+  border-radius: 18px;
+  background: var(--soft);
+  transition: background-color .35s var(--ease), box-shadow .35s var(--ease);
+}
+
+.faqItem[open] {
+  background: #fff;
+  box-shadow: var(--lift);
+}
+
+.faqItem summary {
+  position: relative;
+  display: block;
+  padding: 1.1rem 1.25rem;
+  padding-inline-end: 3.75rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink);
+  font-size: .97rem;
+  font-weight: 700;
+  line-height: 1.85;
+}
+
+.faqItem summary::-webkit-details-marker { display: none; }
+
+.faqItem summary::after {
+  content: "+";
+  position: absolute;
+  inset-inline-end: 1.1rem;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--link);
+  font-size: 1.15rem;
+  line-height: 1;
+  box-shadow: 0 6px 14px -8px rgb(22 51 46 / 40%);
+  transform: translateY(-50%);
+  transition: transform .35s var(--ease), background-color .35s;
+}
+
+.faqItem[open] summary::after {
+  background: var(--mint);
+  color: var(--ink);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.faqItem summary:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 18px;
+}
+
+.faqItem p {
+  margin: 0;
+  padding: 0 1.25rem 1.25rem;
+  color: var(--muted);
+  font-size: .93rem;
+  line-height: 2.05;
+}
+
+/* ---- responsive ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .sectionHead,
+  .split,
+  .story,
+  .closing { grid-template-columns: 1fr; }
+
+  .heroFrame { aspect-ratio: 16 / 10; border-radius: 26px 26px 8px 26px; }
+
+  .storyFigure {
+    position: relative;
+    top: auto;
+    aspect-ratio: 16 / 11;
+  }
+
+  .storyBadge { inset-inline-end: 1rem; }
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .heroFrame { aspect-ratio: 4 / 3; }
+  .heroFigure img { object-position: 50% 40%; }
+
+  /* Caption and controls move to a row above the photo instead of covering it. */
+  .heroFigure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+  }
+
+  .heroFrame {
+    flex: 0 0 100%;
+    order: 1;
+  }
+
+  .heroCaption,
+  .heroControls {
+    position: static;
+    background: var(--soft);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    width: calc(100% - 1.5rem);
+    margin-top: -2rem;
+  }
+
+  .stat {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .95rem 1.2rem;
+  }
+
+  .stat + .stat {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .statValue { font-size: 1.45rem; white-space: nowrap; }
+  .step { grid-template-columns: 4.25rem minmax(0, 1fr); gap: .9rem; }
+  .stepYear { font-size: 1.4rem; }
+  .links,
+  .team { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroSlide,
+  .heroSlide img,
+  .heroDots button,
+  .linkRow,
+  .linkArrow,
+  .heroLead a,
+  .memberMedia img,
+  .closingWork,
+  .faqItem,
+  .faqItem summary::after { transition: none; }
+  .linkRow:hover .linkArrow,
+  .closingWork:hover,
+  .member:hover .memberMedia img { transform: none; }
+}

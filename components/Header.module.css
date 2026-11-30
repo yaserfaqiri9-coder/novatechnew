@@ -1,0 +1,535 @@
+/* `--u` is the header's sizing unit: 7px max on phones, 0.57vw (max 10px) from
+   800px up. Every measurement below is a multiple of it, so proportions hold
+   at any viewport width. */
+.header,
+.offcanvas,
+.overlay {
+  --u: min(2.1vw, 7px);
+  --c-primary: var(--brand-ink);
+  --c-primary-100: var(--brand-surface);
+  --c-primary-400: var(--brand-link);
+  --c-primary-500: var(--brand-link);
+  --c-primary-600: var(--brand-deep);
+  --c-secondary: var(--brand-link);
+  --c-white: #fff;
+  --ease2: cubic-bezier(0.5, 1, 0.89, 1);
+  --ease3: cubic-bezier(0.62, 0.05, 0.01, 0.99);
+  --ease4: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --t-ease: 0.5s;
+  --fs-14: calc(var(--u) * 1.6);
+  --fs-15: calc(var(--u) * 1.6);
+  --fs-16: calc(var(--u) * 1.7);
+  --fs-18: calc(var(--u) * 1.9);
+}
+
+@media (min-width: 800px) {
+  .header,
+  .offcanvas,
+  .overlay {
+    --u: min(0.57vw, 10px);
+    --fs-14: calc(var(--u) * 1.4);
+    --fs-15: calc(var(--u) * 1.5);
+    --fs-16: calc(var(--u) * 1.6);
+    --fs-18: calc(var(--u) * 1.8);
+  }
+}
+
+/* No page-load intro: the header paints complete on the first frame. A white
+   preloader and staggered entrance fades used to hold the page visually blank
+   for ~2s on every hard load, which read as the site loading slowly. */
+
+/* ---------- Header ---------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(16, 8, 70, 0.04);
+  color: var(--c-primary);
+  font-family: IranYekanRegular, sans-serif;
+  line-height: 2;
+  transition: box-shadow 0.35s var(--ease4);
+}
+/* Pinned over scrolled content: a soft lift so the header reads as a layer, not a seam. */
+.header[data-scrolled="true"] {
+  box-shadow: 0 12px 32px -22px rgba(22, 51, 46, 0.32), 0 1px 0 rgba(16, 8, 70, 0.05);
+}
+
+.wrapper {
+  position: relative;
+  background: var(--c-white);
+}
+
+.tab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
+  width: calc(var(--u) * 17);
+  height: calc(var(--u) * 1.8);
+  transform: translateX(-50%);
+  fill: var(--brand-band);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--u) * 172);
+  margin: 0 auto;
+  padding: 0 calc(var(--u) * 2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 10) minmax(0, 1fr);
+  gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 2) 0 0;
+}
+
+.side {
+  min-width: 0;
+}
+.right {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+}
+.left {
+  display: grid;
+  grid-template-columns: auto;
+  align-items: center;
+  justify-content: end;
+  gap: calc(var(--u) * 1);
+}
+
+.navContainer {
+  display: none;
+  justify-self: center;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 3.4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: color var(--t-ease) var(--ease2);
+}
+.item:hover,
+.link[aria-current="page"] {
+  color: var(--c-primary-500);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.9);
+  padding: calc(var(--u) * 1);
+  /* IRANYekan sets ~6% smaller than the reference face at the same size. */
+  font-size: clamp(14px, 1.05vw, 16px);
+  min-height: 44px;
+  line-height: 2;
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.link::-webkit-details-marker {
+  display: none;
+}
+.nav > .item:first-child > .link {
+  padding-right: 0;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-primary);
+  transition: color var(--t-ease) var(--ease4), transform var(--t-ease) var(--ease3);
+}
+.icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+.iconServices { width: calc(var(--u) * 2.3); height: calc(var(--u) * 2.3); }
+.iconStar { width: calc(var(--u) * 1.9); height: calc(var(--u) * 1.9); }
+.iconProducts { width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.2); }
+.iconLeap { width: calc(var(--u) * 1.8); height: calc(var(--u) * 1.8); }
+.item:hover .icon {
+  color: var(--c-secondary);
+}
+.leap:hover .iconLeap {
+  transform: translate(calc(var(--u) * -0.4), calc(var(--u) * -0.4));
+}
+
+/* Products dropdown */
+.dropdown {
+  position: relative;
+}
+.dropdownList {
+  position: absolute;
+  top: calc(100% + var(--u) * 1);
+  right: 0;
+  z-index: 5;
+  display: grid;
+  gap: calc(var(--u) * 0.4);
+  min-width: calc(var(--u) * 30);
+  margin: 0;
+  padding: calc(var(--u) * 1.4);
+  list-style: none;
+  background: var(--c-white);
+  border-radius: calc(var(--u) * 1.6);
+  box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgb(0 58 54 / 12%);
+}
+.dropdownList a {
+  display: block;
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 1.2);
+  border-radius: calc(var(--u) * 1);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--c-primary);
+  white-space: nowrap;
+  transition: background-color var(--t-ease) var(--ease4), color var(--t-ease) var(--ease4);
+}
+.dropdownList a:hover,
+.dropdownList a[aria-current="page"] {
+  background: var(--c-primary-100);
+  color: var(--c-primary-500);
+}
+
+/* Centre logo */
+.logoCol {
+  position: relative;
+  z-index: 4;
+  transform: translateY(calc(var(--u) * 1.5));
+}
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 1.5);
+  text-decoration: none;
+}
+/* Same medallion as the footer (public/images/footer/novatech-medallion-v3.svg):
+   ring 76.49 units across, 4.665 thick, N mark 50 across. The footer
+   draws it at 33u wide on desktop and 53vw on phones out of a 430-unit
+   artboard, so the ring here is the same size on screen. Teal ring, #54dcc6
+   disk, as in the footer; the mark artwork is used as a mask, so the N is cut
+   out of the disk and shows the white inside. */
+.circle {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(53vw * 76.49 / 430);
+  height: calc(53vw * 76.49 / 430);
+  border-radius: 50%;
+  background-color: var(--brand-band);
+}
+.circleInside {
+  position: absolute;
+  width: calc(100% - 2 * 100% * 4.665 / 76.49);
+  height: calc(100% - 2 * 100% * 4.665 / 76.49);
+  border-radius: 50%;
+  background: var(--c-white);
+}
+.circleMark {
+  position: absolute;
+  width: calc(100% * 50 / 76.49);
+  aspect-ratio: 1;
+  background-color: #54dcc6;
+  -webkit-mask: url("/images/brand/novatech-mark-navy.webp") center / contain no-repeat;
+  mask: url("/images/brand/novatech-mark-navy.webp") center / contain no-repeat;
+}
+/* The footer switches to its desktop medallion at 800px, not at this header's
+   1200px layout break, and --u matches its --fu from 800px up. */
+@media (min-width: 800px) {
+  .circle {
+    width: calc(var(--u) * 33 * 76.49 / 430);
+    height: calc(var(--u) * 33 * 76.49 / 430);
+  }
+}
+.logotype {
+  display: block;
+  width: calc(var(--u) * 9.7);
+  height: calc(var(--u) * 3.13);
+}
+.logotype img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Request button */
+.btns {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: calc(var(--u) * 4);
+}
+.request {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: auto;
+  padding: calc(var(--u) * 1) min(calc(var(--u) * 2.6), 4vw);
+  border-radius: calc(var(--u) * 1.8);
+  background: var(--c-primary-100);
+  color: var(--c-primary);
+  font-family: IranYekanBold, sans-serif;
+  font-size: 14px;
+  min-height: 44px;
+  line-height: 2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--t-ease) var(--ease4);
+}
+.request:hover {
+  background: #edecf5;
+}
+.requestBadge {
+  position: absolute;
+  top: 50%;
+  left: 99.5%;
+  width: calc(var(--u) * 2.6);
+  height: calc(var(--u) * 2.5);
+  transform: translate(-50%, -50%) rotate(270deg);
+}
+
+/* Mobile menu trigger */
+.mobileMenu {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.8);
+  padding: calc(var(--u) * 1) 0;
+  font-size: 14px;
+  min-height: 44px;
+  color: var(--c-primary);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.mobileServicesIcon {
+  display: inline-flex;
+  flex: none;
+  width: calc(var(--u) * 2.2);
+  height: calc(var(--u) * 2.2);
+}
+.mobileServicesIcon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+.mobileMenu:hover .mobileServicesIcon {
+  color: var(--c-secondary);
+}
+
+/* Mobile proportions measured from the Websima portfolio header. */
+@media (max-width: 799px) {
+  .header {
+    background: #fff;
+  }
+  .mobileMenu {
+    gap: calc(var(--u) * 0.8);
+    font-family: var(--font-iranyekan-next), sans-serif;
+    font-size: calc(var(--u) * 1.6);
+    font-weight: 400;
+    line-height: 2;
+    white-space: nowrap;
+  }
+  .request {
+    min-height: 0;
+    font-family: var(--font-iranyekan-next), sans-serif;
+    font-size: calc(var(--u) * 1.4);
+    font-weight: 500;
+  }
+  /* Preserve a 44px tap area around the reference's compact visual button. */
+  .request::before {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+  .notch {
+    height: calc(var(--u) * 5);
+  }
+  .notchBadge {
+    margin-bottom: calc(var(--u) * 0.7);
+  }
+}
+
+/* White notch under the logo */
+.notch {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 4.33);
+  transform: translateX(-50%) translateY(-0.5px);
+  pointer-events: none;
+}
+.notchShape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--c-white);
+}
+.notchBadge {
+  position: relative;
+  width: calc(var(--u) * 2.2);
+  height: calc(var(--u) * 2.2);
+  margin-bottom: calc(var(--u) * 0.5);
+}
+
+/* Inner pages, and any page once scrolled: the notch floats over content, so it gets a soft shadow. */
+.inner .notch,
+.header[data-scrolled="true"] .notch {
+  filter: drop-shadow(0 8px 4px rgb(0 58 54 / 10%));
+}
+
+.header :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--c-primary-400);
+  outline-offset: 2px;
+  border-radius: calc(var(--u) * 1);
+}
+
+/* The portfolio page has its own sticky filter bar, so the header scrolls away. */
+@media (max-width: 799px) {
+  .static {
+    position: relative;
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) calc(var(--u) * 16) minmax(0, 1fr);
+    padding: calc(var(--u) * 1.8) calc(var(--u) * 4) 0;
+  }
+  .left {
+    grid-template-columns: 1fr min-content;
+    justify-content: center;
+  }
+  .navContainer {
+    display: block;
+  }
+  .mobileMenu {
+    display: none;
+  }
+  .logotype {
+    width: calc(var(--u) * 11.7);
+    height: calc(var(--u) * 3.77);
+  }
+  .notch {
+    width: calc(var(--u) * 27);
+    height: calc(var(--u) * 6.5);
+  }
+  .notchBadge {
+    width: calc(var(--u) * 4.5);
+    height: calc(var(--u) * 2.8);
+    margin-bottom: calc(var(--u) * 0.7);
+  }
+}
+
+/* A light navigation drawer with a quiet, deliberately spaced hierarchy. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgb(22 51 46 / 28%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms ease, visibility 260ms ease;
+}
+.overlayActive { opacity: 1; visibility: visible; }
+.offcanvas {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 91;
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100% - 32px));
+  color: var(--brand-ink);
+  background: #fff;
+  box-shadow: -12px 0 60px rgb(22 51 46 / 9%);
+  font-family: IranYekanRegular, sans-serif;
+  visibility: hidden;
+  transform: translateX(100%);
+  transition: transform 320ms var(--ease4), visibility 320ms ease;
+}
+.offcanvasActive { transform: none; visibility: visible; transition: transform 320ms var(--ease4), visibility 0s; }
+.offcanvasHeader {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 108px;
+  gap: 24px;
+  margin: 0 28px;
+  border-bottom: 1px solid #e9eded;
+}
+.offcanvasLogo { display: block; width: 116px; }
+.offcanvasLogo img { display: block; width: 100%; height: auto; }
+.offcanvasClose {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e8eded;
+  border-radius: 50%;
+  background: #f7f9f9;
+  color: var(--brand-ink);
+  cursor: pointer;
+}
+.offcanvasClose svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.offcanvasClose:hover { background: #e8f5f2; }
+.offcanvasBody { display: flex; flex: 1; min-height: 0; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
+.offcanvasNav { padding: 20px 28px 32px; }
+.flatMenu { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; list-style: none; margin: 0 0 24px; padding: 0 0 24px; border-bottom: 1px solid #e9eded; }
+.flatMenu a { display: flex; align-items: center; min-height: 48px; color: #282b42; font-size: 14px; line-height: 1.8; text-decoration: none; }
+.menuGroup { border-bottom: 1px solid #e9eded; }
+.menuGroup summary { display: flex; align-items: center; justify-content: space-between; min-height: 62px; gap: 16px; list-style: none; font-family: IranYekanBold, sans-serif; font-size: 15px; cursor: pointer; }
+.menuGroup summary::-webkit-details-marker { display: none; }
+.menuGroup summary span { position: relative; flex: none; width: 12px; height: 12px; color: #008f83; }
+.menuGroup summary span::before, .menuGroup summary span::after { content: ""; position: absolute; background: currentColor; border-radius: 1px; }
+.menuGroup summary span::before { width: 12px; height: 1.5px; top: 5px; }
+.menuGroup summary span::after { width: 1.5px; height: 12px; right: 5px; transition: transform 200ms ease; }
+.menuGroup[open] summary span::after { transform: rotate(90deg); }
+.levelMenu { display: grid; gap: 2px; margin: 0; padding: 0 0 16px; list-style: none; }
+.levelMenu a { display: flex; align-items: center; min-height: 48px; padding: 8px 12px; border-radius: 7px; font-size: 13px; line-height: 1.9; color: #50566b; text-decoration: none; }
+.flatMenu a:hover, .flatMenu a[aria-current="page"] { color: #00897b; }
+.levelMenu a:hover, .levelMenu a[aria-current="page"] { background: #edf7f4; color: #007d72; }
+.flatMenu a[aria-current="page"] { font-family: IranYekanBold, sans-serif; }
+.offcanvasBtns { display: grid; gap: 14px; margin: auto 28px 0; padding: 24px 0 max(24px, env(safe-area-inset-bottom)); }
+.offcanvasRequest { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 8px; color: #16332e; background: #54dcc6; font-family: IranYekanBold, sans-serif; font-size: 14px; text-decoration: none; transition: background 200ms ease; }
+.offcanvasRequest:hover { background: #00766c; }
+.offcanvasPhone { display: block; color: #353b52; text-align: center; font-size: 15px; line-height: 1.8; text-decoration: none; }
+.offcanvas :is(a, button, summary):focus-visible { outline: 2px solid #008d80; outline-offset: 3px; border-radius: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  .offcanvas, .overlay, .menuGroup summary span::after { transition: none; }
+}
+
+/* One brand surface across every route; dropdowns retain quiet white panels. */
+.header .dropdownList { background:#fff; }

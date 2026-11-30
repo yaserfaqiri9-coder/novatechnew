@@ -1,0 +1,123 @@
+.frame {
+  --u: min(2.1vw, 7px);
+  width: 100%;
+  max-width: calc(var(--u) * 172);
+  margin: 0 auto;
+  padding: 0 calc(var(--u) * 2);
+}
+
+.bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--u) * 2.2) calc(var(--u) * 3.3);
+  border-radius: calc(var(--u) * 3.7);
+  background: #54dcc6;
+  color: #16332e;
+  font-size: calc(var(--u) * 1.35);
+  line-height: 1.8;
+  white-space: nowrap;
+}
+
+.bar ol {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1);
+}
+
+.bar a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 180ms ease;
+}
+
+.bar a:hover {
+  opacity: 0.7;
+}
+
+.current {
+  color: #16332e;
+}
+
+.home {
+  width: calc(var(--u) * 1.7);
+  height: calc(var(--u) * 1.7);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.arrow {
+  width: calc(var(--u) * 1.2);
+  height: calc(var(--u) * 1.2);
+  margin: 0 calc(var(--u) * 0.3);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.slogan {
+  color: #16332e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: calc(var(--u) * 1.6);
+}
+
+.tab {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: -1;
+  width: calc(var(--u) * 10.7);
+  height: calc(var(--u) * 3);
+  transform: translateX(-50%) translateY(-0.5px);
+  fill: #54dcc6;
+}
+
+/* Phones: the header notch hangs over the middle of the bar, so the trail
+   starts below it, keeps a readable size and drops the decorative slogan. */
+@media (max-width: 799px) {
+  .bar {
+    padding-top: calc(var(--u) * 7.4);
+    font-size: max(12px, calc(var(--u) * 1.75));
+  }
+  .bar ol {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .bar li {
+    flex: none;
+  }
+  /* A long article title would wrap the bar to two lines right above the same
+     title as the page's H1; the current item is cut to one line instead (the
+     full text stays in the DOM, matching the BreadcrumbList). */
+  .bar .current {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .slogan {
+    display: none;
+  }
+}
+
+@media (min-width: 800px) {
+  .frame {
+    --u: min(0.57vw, 10px);
+  }
+}

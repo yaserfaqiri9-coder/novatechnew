@@ -1,0 +1,85 @@
+{
+  "routes": [
+    {
+      "route": "/portfolio/restaurant-pos",
+      "status": 200,
+      "h1": 1,
+      "provinces": 34,
+      "overflow": false
+    },
+    {
+      "route": "/portfolio/supermarket-management-system",
+      "status": 200,
+      "h1": 1,
+      "provinces": 34,
+      "overflow": false
+    },
+    {
+      "route": "/portfolio/warehouse-management-system",
+      "status": 200,
+      "h1": 1,
+      "provinces": 34,
+      "overflow": false
+    },
+    {
+      "route": "/portfolio/logistics-management-system",
+      "status": 200,
+      "h1": 1,
+      "provinces": 34,
+      "overflow": false
+    },
+    {
+      "route": "/portfolio/travel-agency-system",
+      "status": 200,
+      "h1": 1,
+      "provinces": 34,
+      "overflow": false
+    },
+    {
+      "route": "/portfolio/attendance-system",
+      "status": 200,
+      "h1": 1,
+      "provinces": 34,
+      "overflow": false
+    },
+    {
+      "route": "/portfolio/fuel-station-management-system",
+      "status": 200,
+      "h1": 1,
+      "provinces": 34,
+      "overflow": false
+    },
+    {
+      "route": "/portfolio/tailoring-management-system",
+      "status": 200,
+      "h1": 1,
+      "provinces": 34,
+      "overflow": false
+    },
+    {
+      "route": "/accounting-software",
+      "status": 200,
+      "h1": 1,
+      "provinces": 34,
+      "overflow": false
+    },
+    {
+      "route": "/oil-and-gas-software",
+      "status": 200,
+      "h1": 1,
+      "provinces": 34,
+      "overflow": false
+    }
+  ],
+  "interactions": [
+    "feature tabs, Home/End and all panels",
+    "benefit carousel next",
+    "image hotspot click",
+    "34 province paths, blue selection, selector and arrow-key navigation",
+    "time calculator = 65 hours; invalid negative savings rejected",
+    "LeadForm payload and success state with intercepted API; no real lead sent",
+    "320/390/768/1024/1440px: no horizontal overflow; mobile drawer and Escape",
+    "Mashal existing anchors, catalogue, case study and language links preserved"
+  ],
+  "errors": []
+}

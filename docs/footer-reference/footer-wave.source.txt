@@ -1,0 +1,223 @@
+setupWaveAnimation({
+  canvasId: "footer-wave",
+  scope: new paper.PaperScope(),
+  basePoints: window.matchMedia(mqs[2]).matches
+    ? [
+        { x: -3, y: 100, fixed: true },
+        { x: -3, y: 18, fixed: true },
+        { x: 5, y: 30, fixed: false },
+
+        { x: 15, y: 24, fixed: false },
+        { x: 22, y: 55, fixed: false },
+        { x: 29, y: 38, fixed: false },
+        { x: 35, y: 55, fixed: true },
+
+        { x: 39, y: 60, fixed: true },
+        { x: 42.5, y: 62, fixed: true },
+        { x: 44, y: 82, fixed: true },
+
+        { x: 50, y: 87, fixed: true },
+
+        { x: 56, y: 82, fixed: true },
+        { x: 57.5, y: 62, fixed: true },
+        { x: 61, y: 60, fixed: true },
+
+        { x: 65, y: 55, fixed: true },
+        { x: 71, y: 38, fixed: false },
+        { x: 78, y: 55, fixed: false },
+        { x: 85, y: 24, fixed: false },
+        { x: 95, y: 30, fixed: false },
+        { x: 103, y: 18, fixed: true },
+        { x: 103, y: 100, fixed: true },
+      ]
+    : [
+        { x: -5, y: 100, fixed: true },
+        { x: -5, y: 45, fixed: false },
+
+        { x: 5, y: 50, fixed: false },
+        // { x: 11, y: 25, fixed: false },
+        { x: 20, y: 50, fixed: true },
+        // { x: 26, y: 40, fixed: false },
+        // { x: 28, y: 38, fixed: true },
+        { x: 32, y: 50, fixed: true },
+        { x: 36, y: 82, fixed: true },
+        { x: 50, y: 87, fixed: true },
+        { x: 64, y: 82, fixed: true },
+        { x: 68, y: 50, fixed: true },
+        // { x: 72, y: 38, fixed: true },
+        // { x: 74, y: 40, fixed: false },
+        { x: 80, y: 50, fixed: true },
+        // { x: 89, y: 25, fixed: false },
+        { x: 95, y: 50, fixed: false },
+
+        { x: 105, y: 45, fixed: false },
+        { x: 105, y: 100, fixed: true },
+      ],
+  enhancedYDifferences: window.matchMedia(mqs[2]).matches
+    ? [
+        // { index: 18, difference: -2, waveIndex: 0 },
+        // { index: 17, difference: -0, waveIndex: 0 },
+        // { index: 16, difference: -8, waveIndex: 0 },
+        // { index: 18, difference: -2, waveIndex: 1 },
+        // { index: 17, difference: -0, waveIndex: 1 },
+        // { index: 16, difference: -8, waveIndex: 1 },
+        // { index: 18, difference: -2, waveIndex: 2 },
+        // { index: 17, difference: -0, waveIndex: 2 },
+        // { index: 16, difference: -8, waveIndex: 2 },
+      ]
+    : [
+        // { index: 10, difference: -10, waveIndex: 0 },
+        // // { index: 3, difference: -15, waveIndex: 0 },
+        // { index: 10, difference: -10, waveIndex: 1 },
+        // // { index: 3, difference: -15, waveIndex: 1 },
+        // { index: 10, difference: -10, waveIndex: 2 },
+        // // { index: 3, difference: -15, waveIndex: 2 },
+        // { index: 10, difference: -10, waveIndex: 3 },
+        // // { index: 3, difference: -15, waveIndex: 3 },
+        // { index: 10, difference: -10, waveIndex: 4 },
+        // // { index: 3, difference: -15, waveIndex: 4 },
+        // { index: 10, difference: -10, waveIndex: 5 },
+        // { index: 3, difference: -15, waveIndex: 5 },
+      ],
+
+  waveSettings: {
+    numberOfWaves: 7,
+    xDifferences: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    yDifferences: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    // yDifferences: [5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 0],
+    frequencies: [1.3, 1.4, 1.1, 1.5, 1.2, 1.0, 1.6],
+    amplitudes: [18, 17, 15, 14.5, 16, 15.5, 14, 12, 13.5, 11],
+    speeds: window.matchMedia(mqs[2]).matches
+      ? [1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3]
+      : [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],
+    // speeds: [0.9, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25],
+    fillStyles: [
+      ["#cd6c5890"],
+      ["#1900ff8e"],
+      ["#cd6c5880"],
+      ["#16171Fb3"],
+      ["#0f0099cb"],
+      ["#E7E6F1"],
+      ["#050033"],
+    ],
+  },
+  // rasterConfig: {
+  //   imageUrl: "wp-content/themes/websima/assets/img/logo-ft.webp",
+  //   xPercent: 0.5, // جایگاه افقی (۵۰٪ یعنی مرکز)
+  //   yPercent: 0.5, // جایگاه عمودی (۵۰٪ یعنی مرکز)
+  //   scale: 1, // اگر بخواهید مثلاً ۷۰٪ اندازه اصلی باشد
+  // },
+  gradientConfig: {
+    stops: window.matchMedia(mqs[2]).matches
+      ? [
+          ["color", 0],
+          ["#1900ff1c", 0.2],
+          ["#cd6c5880", 0.5],
+          ["#1900ff1c", 0.8],
+          ["#ffffff00", 1],
+        ]
+      : [
+          // ["color", 0],
+          ["#1900ff1c", 0],
+          ["#cd6c5880", 0.5],
+          ["#1900ff1c", 1],
+          // ["#ffffff00", 1],
+        ],
+    radial: true,
+    origin: { x: 0.5, y: 0.5 },
+    destination: { x: 1, y: 0 },
+  },
+  animateWaves: (event, wavePaths, basePoints, scope) => {
+    wavePaths.forEach((wave, i) => {
+      // console.log(i);
+
+      // if (i !== 6) {
+      let { path, frequency, amplitude, speed, originalY } = wave;
+      window.matchMedia(mqs[2]).matches
+        ? amplitude
+        : (amplitude = amplitude - 3);
+      path.segments.forEach((segment, index) => {
+        if (!basePoints[index].fixed) {
+          if (index < Math.ceil(basePoints.length / 2 - 1)) {
+            index = basePoints.length - index - 1;
+          }
+          const originalYPosition = originalY[index];
+          const yOffset =
+            Math.sin(
+              event.time * speed + (basePoints.length - index) * frequency,
+            ) * amplitude;
+
+          segment.point.y = originalYPosition + yOffset;
+        }
+      });
+      // path.smooth({ type: "continuous" });
+      // }
+    });
+  },
+});
+setupWaveAnimation({
+  canvasId: "footer--bottom-wave",
+  scope: new paper.PaperScope(),
+  basePoints: [
+    { x: 0, y: 100, fixed: true },
+    { x: 10, y: 90, fixed: false },
+
+    { x: 21, y: 83, fixed: false },
+    { x: 32, y: 85, fixed: false },
+    { x: 45, y: 80, fixed: false },
+
+    { x: 59, y: 82, fixed: false },
+
+    { x: 74, y: 75, fixed: false },
+    { x: 90, y: 70, fixed: false },
+
+    { x: 105, y: 40, fixed: false },
+    { x: 100, y: 100, fixed: false },
+  ],
+  waveSettings: {
+    numberOfWaves: 7,
+    xDifferences: [0.4, 0.2, 0.3, 0.4, 0.5, 0.6, 0, 5, 5.5],
+    yDifferences: [2, 3, 4, 6, 6.5, 6, 7.5, 7, 8, 8.5],
+    frequencies: [2, 1.8, 1.6, 1.4, 1.2, 1, 0.8, 0.6, 0.4, 1],
+    amplitudes: [19.5, 19, 18.5, 18, 17.5, 17, 16.5, 16, 15.5, 15],
+    speeds: [1.4, 1.3, 1.2, 1.1, 1, 0.9, 0.8, 0.5, 0.45, 0.4],
+    fillStyles: [
+      "#cd6c5838",
+      "#1900ff38",
+      "#fff0",
+      "#1900ff38",
+      "#cd6c5838",
+      "#CD6C58",
+      "#ffffff",
+    ],
+  },
+  gradientConfig: {
+    stops: [
+      ["#1900ff1c", 0.1],
+      ["color", 0.4],
+      ["#cd6c581c", 1],
+    ],
+    // radial: true,
+    origin: { x: 0, y: 0 },
+    destination: { x: 1, y: 0 },
+  },
+  isAnimate: false,
+  animateWaves: (event, wavePaths, basePoints, scope) => {
+    wavePaths.forEach((wave) => {
+      let { path, frequency, amplitude, speed, originalY } = wave;
+      window.matchMedia(mqs[2]).matches
+        ? amplitude
+        : (amplitude = amplitude - 10);
+      // path.segments.forEach((segment, index) => {
+      // if (index !== 0 && index !== 1 && index !== basePoints.length - 1) {
+      // const originalYPosition = originalY[index];
+      // index = basePoints.length - index - 1;
+      // const yOffset =
+      //   Math.sin(event.time * speed + index * frequency) * amplitude;
+      // segment.point.y = originalYPosition + yOffset;
+      // }
+      // });
+      path.smooth({ type: "continuous" });
+    });
+  },
+});

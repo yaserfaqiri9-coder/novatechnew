@@ -1,0 +1,115 @@
+/* Same sizing unit as the header (see Header.module.css). */
+.hero {
+  --u: min(2.1vw, 7px);
+  --c-ink: var(--brand-ink, #16332e);
+  --c-deep: var(--brand-deep, #143d35);
+  --c-mint: var(--brand-primary, #54dcc6);
+  --c-mint-hover: var(--brand-hover, #39cbb5);
+  --c-primary-500: var(--brand-link);
+  --c-secondary: var(--brand-link);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--c-ink);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--u) * 172);
+  margin: 0 auto;
+  padding: 0 calc(var(--u) * 2);
+}
+
+.media {
+  position: relative;
+}
+
+/* The photo fills the existing panel; the wave cuts into its bottom. */
+.frame {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: calc(var(--u) * 4) calc(var(--u) * 4) 0 0;
+  background: #dce5f1;
+}
+
+/* On phones the full-height photo fills the frame down to the wave. */
+.visual {
+  position: relative;
+  margin: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  /* Slow zoom in and out with a slight drift. A symmetric sine-like curve so
+     the turn at each end has no visible stop; GPU-composited transform only. */
+  transform-origin: 50% 45%;
+  animation: heroZoom 3.6s cubic-bezier(.45, .05, .55, .95) infinite alternate;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+@keyframes heroZoom {
+  from { transform: translate3d(0, 0, 0) scale(1.12); }
+  /* Drift stays below the scale margin ((1.03 - 1) / 2 = 1.5%), so no edge shows. */
+  to { transform: translate3d(-1%, -.6%, 0) scale(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image { animation: none; }
+}
+
+.wave {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 5;
+  display: block;
+  width: 100%;
+  height: 24vw;
+  pointer-events: none;
+}
+.wave path[data-band] {
+  fill: url(#hero-wave-mobile);
+}
+
+/* Keep the requested extra mobile hero height on the production photo. */
+@media (max-width: 799px) {
+  .image {
+    aspect-ratio: auto;
+    height: calc((100vw - var(--u) * 4) * 0.75 + 48px);
+  }
+}
+
+@media (min-width: 800px) {
+  .hero {
+    --u: min(0.57vw, 10px);
+  }
+  .image {
+    aspect-ratio: 16 / 9;
+  }
+  /* The photo sets the panel height. */
+  .frame {
+    padding: 0;
+    border-radius: calc(var(--u) * 7) calc(var(--u) * 7) 0 0 / calc(var(--u) * 8) calc(var(--u) * 8) 0 0;
+  }
+  .wave {
+    height: min(calc(var(--u) * 30), 22vw);
+  }
+  .wave path[data-band] {
+    fill: url(#hero-wave-desktop);
+  }
+}
+
+@media (min-width: 1680px) {
+  .wave {
+    width: 1680px;
+  }
+}

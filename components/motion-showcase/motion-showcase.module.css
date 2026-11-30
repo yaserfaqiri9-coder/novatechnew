@@ -1,0 +1,372 @@
+/*
+ * Cinematic poster showcase.
+ *
+ * Card geometry is declared here and read back by the component once per
+ * resize, so the motion math never has to hard-code a size. The card aspect
+ * ratio is fixed at 1:1.38 at every breakpoint — a little taller than the
+ * 1:1.25 product posters, which lose only a thin strip at each side; the
+ * headline and the bottom label stay whole. Only the width changes, capped by
+ * viewport height so a landscape phone cannot produce a card taller than the
+ * screen.
+ */
+
+.section {
+  --u: min(2.1vw, 7px);
+  position: relative;
+  width: 100%;
+  overflow: clip;
+  background: #fff;
+  direction: rtl;
+  isolation: isolate;
+}
+
+.waveTop,
+.waveBottom {
+  display: block;
+  width: 100%;
+  height: min(calc(var(--u) * 26), 22vw);
+  pointer-events: none;
+}
+
+.waveTop { margin-bottom: -1px; }
+.waveBottom {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  transform: scaleX(-1);
+}
+.waveTop path[data-band],
+.waveBottom path[data-band] {
+  fill: var(--legacy-wave-mobile, url(#hero-wave-mobile));
+}
+
+.surface {
+  position: relative;
+  padding: clamp(2rem, 4vw, 4rem) 0 calc(min(calc(var(--u) * 26), 22vw) + 2rem);
+  --gloss-top: calc(min(calc(var(--u) * 26), 22vw) * -1 - 1px);
+  background: var(--brand-band);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 900ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto clamp(1.75rem, 4vh, 3rem);
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+  margin: 0;
+  color: rgb(253 254 254 / 78%);
+  font-size: clamp(0.68rem, 0.85vw, 0.78rem);
+  letter-spacing: 0.18em;
+}
+
+.eyebrowMark {
+  display: inline-block;
+  width: 1.4rem;
+  height: 1px;
+  background: rgb(253 254 254 / 70%);
+}
+
+.title {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+  margin: 0.75rem 0 0;
+  color: #fdfefe;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 400;
+}
+
+/* ---- the moving strip ------------------------------------------------- */
+
+.viewport {
+  /* Read by the component; every motion measurement derives from these. */
+  --card-w-raw: clamp(250px, 22vw, 380px);
+  --card-height-cap: 64svh;
+  --card-width: min(var(--card-w-raw), calc(var(--card-height-cap) / 1.38));
+  --card-height: calc(var(--card-width) * 1.38);
+  --card-gap: clamp(20px, 2.4vw, 46px);
+
+  position: relative;
+  width: 100%;
+  /* Extra room so the cinematic shadow is never clipped by overflow: hidden. */
+  height: calc(var(--card-height) * 1.2);
+  overflow: clip;
+  /* The track uses one predictable coordinate system regardless of the RTL
+     document direction; the text inside each poster opts back in to RTL. */
+  direction: ltr;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.dragging {
+  cursor: grabbing;
+}
+
+.gapProbe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--card-gap);
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Never transformed itself: each poster is its own compositor layer, so
+   promoting the track as well only added a viewport-sized layer. */
+.track {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- poster ------------------------------------------------------------ */
+
+.card {
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: var(--card-width);
+  height: var(--card-height);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fdfefe;
+  /* Tinted with the band's own deep navy and pulled in under the card, so the
+     poster sits on the band instead of leaving a grey smudge below it. */
+  box-shadow:
+    0 22px 40px -20px rgb(5 0 51 / 55%),
+    0 4px 14px rgb(5 0 51 / 16%);
+  /* Written by the animation on the first frame; until then the poster stays
+     invisible so nothing is ever painted at an unplaced position. */
+  opacity: 0;
+  backface-visibility: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid #1d8180;
+  outline-offset: 5px;
+}
+
+/* Hairline edge: the only decoration on the poster body. */
+.card::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border: 1px solid rgb(9 13 13 / 8%);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+/* The artwork keeps the posters' own 1:1.25 shape at the top of the taller
+   card, so nothing is cropped or zoomed; the scrim fades it into the white
+   body below, where the label sits. */
+.frame {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1 / 1.25;
+  display: block;
+  overflow: hidden;
+  background: rgb(var(--poster-tint) / 6%);
+}
+
+.artwork {
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.95) contrast(1.04);
+}
+
+/* No hover zoom: posters keep sliding under a resting cursor, and every hover
+   re-rasterised a filtered full-size image mid-flight, a visible hitch. */
+
+/* Image fades into the poster body instead of ending on a hard edge. */
+.scrim {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(253 254 254 / 0%) 54%,
+    rgb(253 254 254 / 88%) 70%,
+    #fdfefe 79%
+  );
+  pointer-events: none;
+}
+
+.meta {
+  position: absolute;
+  z-index: 3;
+  right: clamp(1rem, 1.4vw, 1.6rem);
+  bottom: clamp(1.1rem, 1.6vw, 1.75rem);
+  left: clamp(1rem, 1.4vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  direction: rtl;
+  text-align: right;
+}
+
+.index {
+  color: rgb(9 13 13 / 42%);
+  font-size: clamp(0.62rem, 0.75vw, 0.72rem);
+  letter-spacing: 0.12em;
+}
+
+.kicker {
+  color: #1d8180;
+  font-size: clamp(0.66rem, 0.8vw, 0.76rem);
+  letter-spacing: 0.06em;
+}
+
+.posterTitle {
+  display: block;
+  margin: 0;
+  color: #0e1414;
+  font-size: clamp(1.02rem, 1.35vw, 1.35rem);
+  line-height: 1.45;
+}
+
+.section .caption {
+  max-width: 34rem;
+  margin: clamp(1.75rem, 4vh, 2.75rem) auto 0;
+  padding: 0 1.5rem;
+  color: #edecf5;
+  font-size: clamp(0.78rem, 0.95vw, 0.9rem);
+  line-height: 2;
+  text-align: center;
+}
+
+/* ---- tablet ------------------------------------------------------------ */
+
+@media (max-width: 1023px) {
+  .viewport {
+    --card-w-raw: clamp(260px, 38vw, 360px);
+    --card-gap: clamp(20px, 3vw, 36px);
+  }
+}
+
+/* ---- phone ------------------------------------------------------------- */
+
+/*
+ * Low-power posters. The component stops writing the shadow tint and the
+ * brightness filter below this width, so the shadow is declared flat here and
+ * the poster is promoted for transform alone: sixteen layers each carrying a
+ * 60px shadow repaint is what made the travel stutter on a phone.
+ */
+@media (max-width: 767px) {
+  .card {
+    box-shadow: 0 14px 28px -14px rgb(5 0 51 / 50%);
+    contain: layout paint;
+    will-change: transform, opacity;
+  }
+}
+
+@media (max-width: 600px) {
+  .surface {
+    padding-top: 1.5rem;
+  }
+
+  .viewport {
+    --card-w-raw: 64vw;
+    --card-height-cap: 62svh;
+    --card-gap: 10px;
+  }
+
+  .caption {
+    line-height: 1.9;
+  }
+}
+
+/* Short viewports: keep the whole composition — label, posters, caption —
+   inside one screen instead of letting the posters push it out of frame. */
+@media (min-width: 601px) and (max-height: 800px) {
+  .viewport {
+    --card-height-cap: 54svh;
+  }
+}
+
+/* Keep server-rendered links usable until the first animation frame is ready. */
+.viewport:not([data-motion-ready="true"]) {
+  overflow: clip;
+  touch-action: pan-y;
+}
+
+.viewport:not([data-motion-ready="true"]) .track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--card-gap);
+  width: max-content;
+  height: 100%;
+  padding: 0;
+  animation: fallbackMarquee linear infinite;
+}
+
+.viewport:not([data-motion-ready="true"]) .card {
+  position: relative;
+  inset: auto;
+  flex: 0 0 var(--card-width);
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@keyframes fallbackMarquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* ---- reduced motion ---------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport,
+  .viewport:not([data-motion-ready="true"]) { height:auto; overflow:clip; cursor:auto; touch-action:auto; }
+  .track,
+  .viewport:not([data-motion-ready="true"]) .track { position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 250px), 1fr)); gap:clamp(12px, 2vw, 24px); box-sizing:border-box; width:100%; padding:16px 24px; animation:none; }
+  .card,
+  .viewport:not([data-motion-ready="true"]) .card { position:relative; inset:auto; width:100%; height:auto; aspect-ratio:1 / 1.38; opacity:1 !important; visibility:visible !important; transform:none !important; }
+  .card[data-poster-copy="duplicate"] { display:none; }
+  .viewport:not([data-motion-ready="true"]) .card[data-poster-copy="duplicate"] { display: none; }
+}
+
+@media (min-width: 800px) {
+  .section { --u: min(0.57vw, 10px); }
+  .waveTop path[data-band], .waveBottom path[data-band] {
+    fill: var(--legacy-wave-desktop, url(#hero-wave-desktop));
+  }
+}

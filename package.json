@@ -1,0 +1,33 @@
+{
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "seo:inventory": "node scripts/seo-page-inventory.mjs",
+    "seo:jsonld": "node scripts/jsonld-check.mjs",
+    "seo:gsc": "node scripts/gsc-report.mjs",
+    "seo:weight": "node scripts/page-weight.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "25.6.0",
+    "@types/react": "19.2.14",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.8",
+    "typescript": "6.0.2"
+  },
+  "dependencies": {
+    "lucide-react": "^1.8.0",
+    "next": "^16.3.8",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "tailwindcss": "^4.2.2"
+  },
+  "name": "novatech-site",
+  "private": true,
+  "version": "1.0.0"
+}

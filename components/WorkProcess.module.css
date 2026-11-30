@@ -1,0 +1,124 @@
+/* Five delivery steps on one ruled line; a vertical stepper on phones. Carries
+   its own ink + mint tokens so it reads the same on any page. */
+.root {
+  --ink: var(--brand-ink, #16332e);
+  --muted: var(--brand-muted, #526b65);
+  --link: var(--brand-link, #0c7668);
+  --mint: var(--brand-primary, #54dcc6);
+  --line: #e2ecea;
+}
+
+.steps {
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  counter-increment: step;
+  position: relative;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+/* A short mint segment marks the start of each step on the shared rule. */
+.step::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline-start: 0;
+  width: 28px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--mint);
+}
+
+.step::before {
+  content: counter(step, persian) ".";
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--link);
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.title {
+  margin: 0 0 .3rem;
+  color: var(--ink);
+  font-size: .95rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.text {
+  margin: 0;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.9;
+}
+
+@media (max-width: 1100px) {
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
+}
+
+@media (max-width: 640px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    column-gap: .9rem;
+    padding: 0 0 1.35rem;
+    border-top: 0;
+  }
+
+  .step::before {
+    content: counter(step, persian);
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+    border-radius: 50%;
+    background: #e6f7f3;
+    box-shadow: inset 0 0 0 1px rgb(12 118 104 / 14%);
+    color: var(--link);
+    font-size: .85rem;
+  }
+
+  .step::after {
+    top: 2.6rem;
+    bottom: .35rem;
+    inset-inline-start: calc(1.125rem - 1px);
+    width: 2px;
+    height: auto;
+    background: linear-gradient(var(--mint), var(--line));
+    opacity: .7;
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step:last-child::after {
+    display: none;
+  }
+
+  .title {
+    margin: .3rem 0 .15rem;
+    font-size: .93rem;
+  }
+
+  .text {
+    font-size: .8rem;
+    line-height: 1.85;
+  }
+}

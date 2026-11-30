@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fa-AF" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>پیشنهاد طراحی صفحهٔ محصول — نواتیک</title>
+<style>
+  @font-face{font-family:IranYekanX;font-weight:400;font-display:swap;src:url(fonts/IRANYekanXFaNum-Regular.woff2) format("woff2")}
+  @font-face{font-family:IranYekanX;font-weight:700;font-display:swap;src:url(fonts/IRANYekanXFaNum-Bold.woff2) format("woff2")}
+  @font-face{font-family:IranYekanX;font-weight:900;font-display:swap;src:url(fonts/IRANYekanXFaNum-ExtraBlack.woff2) format("woff2")}
+
+  :root{
+    --accent:#54dcc6; --accent-strong:#0c7668; --ink:#16332e; --muted:#526b65;
+    --surface:#f3fbf8; --line:#dceee8; --grey:#f9fafb;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#e9efee; color:var(--ink);
+    font:16px/1.85 IranYekanX, Tahoma, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,p{margin:0}
+  h1,h2,h3{line-height:1.6; text-wrap:balance}
+  a{color:inherit;text-decoration:none}
+
+  /* ── artboard chrome ─────────────────────────────── */
+  .board{width:1280px;margin:28px auto 60px;background:#fff;box-shadow:0 40px 90px -50px rgba(22,51,46,.55);border-radius:18px;overflow:hidden}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 34px;border-bottom:1px solid #eef2f1;background:#fff}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.3px}
+  .brandMark{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,#54dcc6,#0c7668)}
+  .nav{display:flex;gap:20px;font-size:13px;color:var(--muted)}
+  .nav b{color:var(--ink)}
+  .topCta{background:var(--accent);color:var(--ink);font-size:13px;font-weight:700;padding:9px 16px;border-radius:11px}
+  .crumb{font-size:12px;color:var(--muted);padding:12px 34px;background:#fcfdfd;border-bottom:1px solid #eef2f1}
+  .crumb span{margin-inline:6px;opacity:.5}
+
+  /* ── shared ─────────────────────────────────────── */
+  .wrap{width:1160px;margin-inline:auto}
+  .kicker{font-size:12.5px;color:var(--accent-strong);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+  .kicker::before{content:"";width:20px;height:2px;background:var(--accent-strong);border-radius:2px}
+  .btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 22px;border-radius:13px;font-size:14px;font-weight:700;background:var(--accent);color:var(--ink);border:0}
+  .btnGhost{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 20px;border-radius:13px;font-size:14px;font-weight:700;border:1px solid var(--line);color:var(--accent-strong);background:#fff}
+  .sec{padding:52px 0}
+  .sec + .sec{border-top:1px solid #f1f5f4}
+  .secHead{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:26px}
+  .secHead h2{font-size:27px;font-weight:900;letter-spacing:-.4px}
+  .secHead p{font-size:14px;color:var(--muted);max-width:520px}
+  .tag{font-size:12px;padding:5px 11px;border-radius:8px;background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+
+  /* numbered annotation */
+  .note{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent-strong);color:#fff;font-size:12px;font-weight:700;flex:none}
+
+  /* ── 1. hero ────────────────────────────────────── */
+  .hero{background:linear-gradient(180deg,var(--surface) 0%,#fff 100%);padding:40px 0 44px}
+  .heroGrid{display:grid;grid-template-columns:1.02fr 1fr;gap:52px;align-items:center}
+  .hero h1{font-size:42px;font-weight:900;letter-spacing:-1px;margin-top:14px}
+  .hero h1 em{font-style:normal;color:var(--accent-strong)}
+  .lead{font-size:17px;color:var(--muted);margin-top:16px;line-height:2}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .fact{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 11px}
+  .fact i{width:6px;height:6px;border-radius:50%;background:var(--accent-strong);display:block}
+  .heroActions{display:flex;align-items:center;gap:14px;margin-top:26px}
+  .heroAlt{font-size:12px;color:var(--muted);margin-top:12px}
+
+  /* app window mock */
+  .appShot{background:#fff;border:1px solid #e6ecea;border-radius:18px;overflow:hidden;box-shadow:0 34px 70px -34px rgba(22,51,46,.5)}
+  .appBar{display:flex;align-items:center;gap:7px;padding:0 14px;height:38px;background:#fbfdfd;border-bottom:1px solid #eef2f1}
+  .appBar i{width:9px;height:9px;border-radius:50%;background:#e3e7ea;display:block}
+  .appBar i:first-child{background:var(--accent)}
+  .appBar span{margin-inline-start:auto;font-size:11px;color:#8b9c98}
+  .appBody{display:grid;grid-template-columns:104px 1fr 168px;height:326px}
+  .appNav{background:#f7fbfa;border-inline-end:1px solid #eef2f1;padding:12px 0}
+  .appNav div{font-size:11px;color:#7d908b;padding:8px 12px;border-inline-end:2px solid transparent}
+  .appNav div.on{color:var(--accent-strong);font-weight:700;background:#fff;border-inline-end-color:var(--accent-strong)}
+  .menu{padding:12px}
+  .menu h4{font-size:11.5px;color:#8b9c98;margin-bottom:9px}
+  .menuGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .dish{border:1px solid #eef2f1;border-radius:10px;padding:8px;background:#fff}
+  .dish b{display:block;font-size:11px;font-weight:700}
+  .dish span{font-size:10.5px;color:#8b9c98}
+  .dish.hot{border-color:var(--accent);background:#f2fdfa}
+  .ticket{border-inline-start:1px solid #eef2f1;background:#fcfdfd;padding:11px 10px;font-size:11px}
+  .ticket h4{font-size:11px;margin-bottom:8px}
+  .ticket .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eaeff0;color:#5d716c}
+  .ticket .sum{display:flex;justify-content:space-between;margin-top:9px;font-weight:700;color:var(--ink);font-size:11.5px}
+  .shotCap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:12px}
+
+  /* ── 2. before / after ─────────────────────────── */
+  .baWrap{border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .baHead,.baRow{display:grid;grid-template-columns:210px 1fr 1fr;gap:0}
+  .baHead{background:var(--surface);font-size:12.5px;font-weight:700;color:var(--accent-strong);padding:13px 20px}
+  .baRow{border-top:1px solid #eef2f1;padding:16px 20px;font-size:13.5px;align-items:center}
+  .baRow b{font-weight:700}
+  .baRow .before{color:#8b9c98;display:flex;gap:9px;align-items:flex-start}
+  .baRow .after{color:var(--ink);display:flex;gap:9px;align-items:flex-start}
+  .dash{width:14px;height:2px;background:#c9d6d3;margin-top:12px;flex:none;border-radius:2px}
+  .tick{width:17px;height:17px;border-radius:50%;background:var(--accent);color:#0b4a41;display:grid;place-items:center;font-size:10px;font-weight:700;flex:none;margin-top:4px}
+
+  /* ── 3. four cards ─────────────────────────────── */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:20px 18px;background:#fff}
+  .cardIcon{width:40px;height:40px;border-radius:11px;background:var(--surface);display:grid;place-items:center;color:var(--accent-strong);font-size:18px;margin-bottom:13px}
+  .card h3{font-size:15.5px;font-weight:700}
+  .card p{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.95}
+  .card ul{margin:11px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+  .card li{font-size:12px;color:#5d716c;display:flex;gap:7px}
+  .card li::before{content:"•";color:var(--accent-strong)}
+
+  /* ── 4. price ──────────────────────────────────── */
+  .price{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch}
+  .priceCard{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
+  .priceGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .priceCell{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+  .priceCell span{display:block;font-size:11.5px;color:var(--muted)}
+  .priceCell b{font-size:15px}
+  .placeholder{border-bottom:2px dashed #b9cbc7;color:#a9bcb8;font-weight:700}
+  .includes{font-size:12.5px;color:var(--muted)}
+  .includes li{margin-top:6px}
+  .sideCard{border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff;display:flex;flex-direction:column;justify-content:flex-start;gap:10px}
+  .includesBox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+  .includesBox b{font-size:12.5px}
+  .includesBox ul{margin:6px 0 0;padding-inline-start:16px;font-size:12px;color:var(--muted)}
+  .includesBox li{margin-top:4px}
+  .sideCard h3{font-size:16px}
+  .sideCard p{font-size:12.5px;color:var(--muted)}
+
+  /* ── 5. faq + form ─────────────────────────────── */
+  .two{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  .faqItem{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px;background:#fff}
+  .faqItem summary{font-size:13.5px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .faqItem summary::after{content:"+";color:var(--accent-strong);font-weight:700}
+  .faqItem p{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .formCard{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--surface)}
+  .formCard h3{font-size:17px}
+  .formCard p.hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+  .fields label{display:grid;gap:6px;font-size:11.5px;color:var(--muted)}
+  .fields label.full{grid-column:1/-1}
+  .fields input,.fields select{height:44px;border:1px solid var(--line);border-radius:9px;padding:0 11px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+  .opt{font-size:10.5px;color:#9fb2ae}
+  .formCard .btn{width:100%;justify-content:center;margin-top:14px}
+
+  /* ── 6. related ────────────────────────────────── */
+  .rel{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .relCard{border:1px solid var(--line);border-radius:13px;padding:15px;font-size:13.5px;display:flex;align-items:center;justify-content:space-between;background:#fff}
+  .relCard span{color:var(--accent-strong);font-size:16px}
+
+  /* ── annotations / mobile ──────────────────────── */
+  .legend{background:#0f2a26;color:#cfe6e1;padding:34px 0}
+  .legend .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .legend h3{font-size:14px;color:#fff;margin-bottom:6px}
+  .legend p{font-size:12.5px;line-height:1.95}
+  .legend .num{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#0b3c35;font-size:11px;font-weight:700;align-items:center;justify-content:center;margin-inline-end:7px}
+
+  .mobiles{background:#f3f6f5;padding:44px 0 56px;border-top:1px solid #e5ecea}
+  .phone{width:352px;margin-inline:auto;background:#fff;border-radius:34px;border:9px solid #14211f;overflow:hidden;box-shadow:0 30px 60px -30px rgba(22,51,46,.5)}
+  .phoneIn{padding:18px 16px 22px}
+  .phone .kicker{font-size:10.5px}
+  .phone h1{font-size:22px;font-weight:900;line-height:1.5;margin-top:8px}
+  .phone .lead{font-size:12.5px;line-height:1.9;margin-top:8px}
+  .phone .btn{width:100%;justify-content:center;margin-top:14px;min-height:44px}
+  .phone .facts{gap:6px;margin-top:12px}
+  .phone .fact{font-size:10.5px;padding:5px 8px}
+  .pPrice{margin-top:14px;border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--surface)}
+  .pPrice b{font-size:12px}
+  .pPrice p{font-size:11px;color:var(--muted);margin-top:4px}
+  .mobCap{text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:18px}
+</style>
+</head>
+<body>
+
+<div class="board">
+
+  <!-- header -->
+  <div class="topbar">
+    <div class="brand"><span class="brandMark"></span> نواتیک</div>
+    <div class="nav"><span>خدمات</span><b>نرم‌افزارها</b><span>نمونه‌کارها</span><span>وبلاگ</span><span>درباره ما</span></div>
+    <div class="topCta">درخواست دمو</div>
+  </div>
+  <div class="crumb">صفحه اصلی <span>/</span> نرم‌افزارها <span>/</span> نرم‌افزار رستورانت</div>
+
+  <!-- 1 hero -->
+  <section class="hero">
+    <div class="wrap heroGrid">
+      <div>
+        <span class="kicker">برای رستورانت، فست‌فود و کافه</span>
+        <h1>سفارش، آشپزخانه و فروش<br><em>در یک صفحهٔ ساده</em></h1>
+        <p class="lead">
+          گارسون سفارش را روی تبلت ثبت می‌کند، آشپزخانه همان لحظه می‌بیند و پول هر شیفت
+          خودکار حساب می‌شود. نگرانی اصلی مدیر: ندانستن اینکه مواد اولیه کجا مصرف شده و
+          فروش هر شیفت چقدر بوده — این سیستم همان دو عدد را روشن می‌کند.
+        </p>
+        <div class="facts">
+          <span class="fact"><i></i>بدون دفتر و کاغذ</span>
+          <span class="fact"><i></i>آموزش کاربران در تحویل</span>
+          <span class="fact"><i></i>قابل تغییر برای جریان کار شما</span>
+        </div>
+        <div class="heroActions">
+          <button class="btn">درخواست دموی رایگان ←</button>
+          <button class="btnGhost">تماس با ۰۷۹۹ ۰۰۰ ۰۰۰</button>
+        </div>
+        <p class="heroAlt">دمو ۲۰ دقیقه است و پیش از هر توافق انجام می‌شود.</p>
+      </div>
+
+      <div>
+        <div class="appShot">
+          <div class="appBar"><i></i><i></i><i></i><span>صفحهٔ سفارش — سالن</span></div>
+          <div class="appBody">
+            <div class="appNav">
+              <div class="on">سفارش</div>
+              <div>میزها</div>
+              <div>آشپزخانه</div>
+              <div>مواد اولیه</div>
+              <div>راپور</div>
+            </div>
+            <div class="menu">
+              <h4>منوی اصلی</h4>
+              <div class="menuGrid">
+                <div class="dish"><b>کباب مرغ</b><span>۳۵۰ ؋</span></div>
+                <div class="dish hot"><b>قابلی پلو</b><span>۴۲۰ ؋</span></div>
+                <div class="dish"><b>چلو کباب</b><span>۴۸۰ ؋</span></div>
+                <div class="dish"><b>شوربا</b><span>۱۵۰ ؋</span></div>
+                <div class="dish"><b>سالاد فصل</b><span>۹۰ ؋</span></div>
+                <div class="dish"><b>دوغ</b><span>۶۰ ؋</span></div>
+              </div>
+            </div>
+            <div class="ticket">
+              <h4>میز ۴</h4>
+              <div class="row"><span>قابلی پلو × ۲</span><span>۸۴۰</span></div>
+              <div class="row"><span>سالاد فصل</span><span>۹۰</span></div>
+              <div class="row"><span>دوغ × ۲</span><span>۱۲۰</span></div>
+              <div class="sum"><span>مجموع</span><span>۱۰۵۰ ؋</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="shotCap"><span class="note">۲</span> تصویر واقعی از خود سیستم، نه پوستر تبلیغاتی</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 before / after -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="secHead">
+        <div>
+          <h2>قبل و بعدِ کار روزمره</h2>
+          <p>بدون اصطلاح فنی: همین چهار چیز در عمل تغییر می‌کند.</p>
+        </div>
+        <span class="tag">۱ – مستقیم از دادهٔ موجود صفحه</span>
+      </div>
+      <div class="baWrap">
+        <div class="baHead"><span>موضوع</span><span>الآن چطور است</span><span>با این سیستم چطور می‌شود</span></div>
+        <div class="baRow">
+          <b>ثبت سفارش</b>
+          <span class="before"><span class="dash"></span>روی کاغذ نوشته و دست‌به‌دست به آشپزخانه می‌رود</span>
+          <span class="after"><span class="tick">✓</span>با لمس ثبت و مستقیم به آشپزخانه فرستاده می‌شود</span>
+        </div>
+        <div class="baRow">
+          <b>مصرف مواد اولیه</b>
+          <span class="before"><span class="dash"></span>ثبت نمی‌شود و اختلاف آخر ماه معلوم نیست</span>
+          <span class="after"><span class="tick">✓</span>با هر فروش از موجودی کم می‌شود و قابل پیگیری است</span>
+        </div>
+        <div class="baRow">
+          <b>فروش شیفت‌ها</b>
+          <span class="before"><span class="dash"></span>فروش روز و شب با هم مخلوط می‌شود</span>
+          <span class="after"><span class="tick">✓</span>هر شیفت جدا ثبت و راپور می‌شود</span>
+        </div>
+        <div class="baRow">
+          <b>راپور مدیر</b>
+          <span class="before"><span class="dash"></span>از روی دفتر و حافظه جمع‌بندی می‌شود</span>
+          <span class="after"><span class="tick">✓</span>راپور روزانه از خود سیستم گرفته می‌شود</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 features open -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="secHead">
+        <div>
+          <h2>چهار کاری که هر روز برایتان انجام می‌شود</h2>
+          <p>هر بخش باز است — کاربر لازم نیست برای دیدن بقیه کلیک کند.</p>
+        </div>
+        <span class="tag">۳ – جای تب‌ها و کاروسل</span>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="cardIcon">▤</div>
+          <h3>ثبت سفارش و صندوق</h3>
+          <p>سفارش با چند لمس ثبت می‌شود و مبلغ بدون حساب دستی در فروش همان شیفت می‌نشیند.</p>
+          <ul><li>محاسبهٔ خودکار مبلغ</li><li>بدون کاغذ در مسیر سفارش</li></ul>
+        </div>
+        <div class="card">
+          <div class="cardIcon">⇄</div>
+          <h3>سالن به آشپزخانه</h3>
+          <p>آنچه آشپزخانه آماده می‌کند همان است که ثبت شده؛ سفارش در مسیر گم نمی‌شود.</p>
+          <ul><li>انتقال مستقیم سفارش</li><li>کاهش اشتباه سفارش</li></ul>
+        </div>
+        <div class="card">
+          <div class="cardIcon">▣</div>
+          <h3>مواد اولیه و گدام</h3>
+          <p>هر آیتم منو به مواد اولیه‌اش وصل است؛ هر فروش موجودی را خودکار کم می‌کند.</p>
+          <ul><li>اتصال منو به مواد</li><li>پیگیری اختلاف موجودی</li></ul>
+        </div>
+        <div class="card">
+          <div class="cardIcon">◔</div>
+          <h3>راپور فروش</h3>
+          <p>فروش روز و هر شیفت جدا راپور می‌شود تا معلوم باشد پول و مواد کجا رفته است.</p>
+          <ul><li>راپور روزانه</li><li>مقایسهٔ فروش با مصرف</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 price -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="secHead">
+        <div>
+          <h2>قیمت و شروع کار</h2>
+          <p>سه سؤالی که هر خریدار می‌پرسد: چقدر، چقدر طول می‌کشد، چه چیزی شامل است.</p>
+        </div>
+        <span class="tag">۴ – جای عدد واقعی، شفاف</span>
+      </div>
+      <div class="price">
+        <div class="priceCard">
+          <div class="priceGrid">
+            <div class="priceCell"><span>بازهٔ سرمایه‌گذاری <em style="font-style:normal;color:#9fb2ae;font-size:10px">(عدد نمونه)</em></span><b>از ۳۵٬۰۰۰ ؋</b></div>
+            <div class="priceCell"><span>زمان راه‌اندازی <em style="font-style:normal;color:#9fb2ae;font-size:10px">(عدد نمونه)</em></span><b>۷ تا ۱۰ روز کاری</b></div>
+          </div>
+          <div class="includesBox">
+            <b>در قیمت شامل است:</b>
+            <ul>
+              <li>نیازسنجی و تنظیم منو و شیفت‌ها</li>
+              <li>آموزش صندوق‌دار و گارسون</li>
+              <li>انتقال داده از اکسل یا سیستم قبلی (در صورت وجود)</li>
+              <li>پشتیبانی پس از راه‌اندازی</li>
+            </ul>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <button class="btn">گرفتن برآورد دقیق ←</button>
+            <span style="font-size:12px;color:var(--muted)">قیمت نهایی پس از نیازسنجی، مکتوب می‌شود.</span>
+          </div>
+        </div>
+        <div class="sideCard">
+          <h3>برای چه کسی مناسب است؟</h3>
+          <p>رستورانت‌های دارای سالن و آشپزخانه · فست‌فود و کافه · رستورانت‌هایی که چند شیفت کار می‌کنند · مدیرانی که مصرف مواد را کنترل می‌کنند.</p>
+          <p style="border-top:1px solid var(--line);padding-top:11px">برای دکان یک‌نفره با منوی ثابت و فروش روزانهٔ کم، این سیستم بیش از نیاز است.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 faq + short form -->
+  <section class="sec">
+    <div class="wrap two">
+      <div>
+        <div class="secHead" style="margin-bottom:18px"><div><h2>پرسش‌های متداول</h2></div></div>
+        <div class="faqItem"><summary>کار با نرم‌افزار به دانش حسابداری نیاز دارد؟<span></span></summary><p>نه. سفارش با لمس ثبت می‌شود و آموزش کاربران بخشی از تحویل است.</p></div>
+        <div class="faqItem"><summary>اگر برق یا اینترنت قطع شود چه می‌شود؟</summary></div>
+        <div class="faqItem"><summary>می‌شود منو و شیفت‌ها را خودمان تغییر بدهیم؟</summary></div>
+        <div class="faqItem"><summary>داده‌های قبلی از اکسل منتقل می‌شود؟</summary></div>
+      </div>
+      <div class="formCard">
+        <span class="note">۵</span>
+        <h3 style="margin-top:8px">دموی رایگان بخواهید</h3>
+        <p class="hint">فقط شماره تماس لازم است. بقیه را در تماس می‌پرسیم.</p>
+        <div class="fields">
+          <label>نام<span class="opt">اختیاری</span><input value="" placeholder="نام شما" /></label>
+          <label>شماره واتساپ<input placeholder="۰۷۹۹ ..." dir="ltr" /></label>
+          <label class="full">ولایت<select><option>هرات</option><option>کابل</option></select></label>
+        </div>
+        <button class="btn">درخواست دمو ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 related -->
+  <section class="sec" style="padding-top:34px;padding-bottom:44px">
+    <div class="wrap">
+      <div class="secHead" style="margin-bottom:16px"><div><h2 style="font-size:20px">نرم‌افزارهای مرتبط</h2></div></div>
+      <div class="rel">
+        <div class="relCard">سیستم سوپرمارکت <span>←</span></div>
+        <div class="relCard">مدیریت گدام <span>←</span></div>
+        <div class="relCard">حسابداری ناظر <span>←</span></div>
+        <div class="relCard">همهٔ نرم‌افزارها <span>←</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- legend -->
+  <div class="legend">
+    <div class="wrap">
+      <div><h3><span class="num">۱</span> محتوای موجود، جای درست</h3><p>جدول «قبل / بعد» و متن توضیحی الان در دادهٔ صفحه هست ولی رندر نمی‌شود؛ همین‌جا بالای صفحه می‌آید، چون برای کاربر غیرتخصصی از هر لیست قابلیتی قابل‌فهم‌تر است.</p></div>
+      <div><h3><span class="num">۲</span> دیدن به‌جای خواندن</h3><p>هیرو به‌جای پوستر، یک صفحهٔ واقعی از سیستم را نشان می‌دهد. خریدار غیرفنی با یک نگاه می‌فهمد «چه چیزی می‌خرد».</p></div>
+      <div><h3><span class="num">۳</span> همه‌چیز باز است</h3><p>تب و کاروسل حذف می‌شوند: چهار کارت کنار هم، بدون کلیک. صفحه کوتاه‌تر می‌شود ولی محتوای بیشتری دیده می‌شود.</p></div>
+      <div><h3><span class="num">۴</span> قیمت و انتظارات</h3><p>بازهٔ قیمت، زمان راه‌اندازی و «چه چیزی شامل است» در یک کارت. حتی بازهٔ درشت، از سکوت بهتر است.</p></div>
+      <div><h3><span class="num">۵</span> فرم سه‌فیلدی</h3><p>فقط شماره لازم است. «نام شرکت» و توضیح، اختیاری. هر فیلد الزامی اضافه، یک دلیل برای رها کردن فرم است.</p></div>
+      <div><h3>هدف صفحه</h3><p>از ۱۰۶۷ واژه و ۶ بخش، به حدود ۶۰۰ واژه در ۵ بخش؛ با حفظ همان اطلاعات، اما به ترتیبی که خریدار غیرتخصصی می‌فهمد.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- mobile -->
+<div style="width:1280px;margin:0 auto 70px">
+  <div class="mobiles">
+    <p class="mobCap">نمای موبایل — همان ترتیب، یک‌ستونی</p>
+    <div class="phone">
+      <div class="phoneIn">
+        <span class="kicker">برای رستورانت و کافه</span>
+        <h1>سفارش، آشپزخانه و فروش در یک صفحه</h1>
+        <p class="lead">گارسون سفارش را روی تبلت ثبت می‌کند، آشپزخانه همان لحظه می‌بیند و پول هر شیفت خودکار حساب می‌شود.</p>
+        <button class="btn">درخواست دموی رایگان ←</button>
+        <div class="facts">
+          <span class="fact"><i></i>بدون کاغذ</span>
+          <span class="fact"><i></i>آموزش در تحویل</span>
+        </div>
+        <div class="pPrice">
+          <b>بازهٔ سرمایه‌گذاری</b>
+          <p><b>از ۳۵٬۰۰۰ ؋</b> <span style="font-size:10px;color:#9fb2ae">(عدد نمونه)</span></p>
+          <p>زمان راه‌اندازی: ۷ تا ۱۰ روز کاری · شامل آموزش و پشتیبانی</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+          <div class="card" style="padding:11px"><h3 style="font-size:12px">ثبت سفارش</h3><p style="font-size:10.5px;margin-top:4px">بدون حساب دستی</p></div>
+          <div class="card" style="padding:11px"><h3 style="font-size:12px">راپور شیفت</h3><p style="font-size:10.5px;margin-top:4px">پایان مخلوط شدن فروش</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

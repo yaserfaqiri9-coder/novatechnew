@@ -1,0 +1,142 @@
+{
+  "routes": [
+    {
+      "route": "/portfolio/restaurant-pos",
+      "status": 200,
+      "sections": 6,
+      "footer": "same component, content and styling as homepage",
+      "palette": {
+        "primary": "rgb(84, 220, 198)",
+        "ink": "rgb(22, 51, 46)"
+      }
+    },
+    {
+      "route": "/portfolio/supermarket-management-system",
+      "status": 200,
+      "sections": 6,
+      "footer": "same component, content and styling as homepage",
+      "palette": {
+        "primary": "rgb(84, 220, 198)",
+        "ink": "rgb(22, 51, 46)"
+      }
+    },
+    {
+      "route": "/portfolio/warehouse-management-system",
+      "status": 200,
+      "sections": 6,
+      "footer": "same component, content and styling as homepage",
+      "palette": {
+        "primary": "rgb(84, 220, 198)",
+        "ink": "rgb(22, 51, 46)"
+      }
+    },
+    {
+      "route": "/portfolio/logistics-management-system",
+      "status": 200,
+      "sections": 6,
+      "footer": "same component, content and styling as homepage",
+      "palette": {
+        "primary": "rgb(84, 220, 198)",
+        "ink": "rgb(22, 51, 46)"
+      }
+    },
+    {
+      "route": "/portfolio/travel-agency-system",
+      "status": 200,
+      "sections": 6,
+      "footer": "same component, content and styling as homepage",
+      "palette": {
+        "primary": "rgb(84, 220, 198)",
+        "ink": "rgb(22, 51, 46)"
+      }
+    },
+    {
+      "route": "/portfolio/attendance-system",
+      "status": 200,
+      "sections": 6,
+      "footer": "same component, content and styling as homepage",
+      "palette": {
+        "primary": "rgb(84, 220, 198)",
+        "ink": "rgb(22, 51, 46)"
+      }
+    },
+    {
+      "route": "/portfolio/fuel-station-management-system",
+      "status": 200,
+      "sections": 6,
+      "footer": "same component, content and styling as homepage",
+      "palette": {
+        "primary": "rgb(84, 220, 198)",
+        "ink": "rgb(22, 51, 46)"
+      }
+    },
+    {
+      "route": "/portfolio/tailoring-management-system",
+      "status": 200,
+      "sections": 6,
+      "footer": "same component, content and styling as homepage",
+      "palette": {
+        "primary": "rgb(84, 220, 198)",
+        "ink": "rgb(22, 51, 46)"
+      }
+    },
+    {
+      "route": "/accounting-software",
+      "status": 200,
+      "sections": 7,
+      "footer": "same component, content and styling as homepage",
+      "palette": {
+        "primary": "rgb(84, 220, 198)",
+        "ink": "rgb(22, 51, 46)"
+      }
+    },
+    {
+      "route": "/oil-and-gas-software",
+      "status": 200,
+      "sections": 7,
+      "footer": "same component, content and styling as homepage",
+      "palette": {
+        "primary": "rgb(84, 220, 198)",
+        "ink": "rgb(22, 51, 46)"
+      }
+    }
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "pageHeight": 4570,
+      "productHeight": 3621,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "pageHeight": 4444,
+      "productHeight": 3455,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "pageHeight": 4358,
+      "productHeight": 3250,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "pageHeight": 3432,
+      "productHeight": 2785,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "pageHeight": 3620,
+      "productHeight": 2743,
+      "overflow": false
+    }
+  ],
+  "checks": [
+    "Feature tabs and keyboard navigation; Afghanistan selection uses Novatech mint",
+    "One demo form; payload and success state passed with intercepted API; no real lead sent",
+    "Mashal specialist details collapsed initially, still expandable; existing deep link works"
+  ],
+  "errors": []
+}
