@@ -25,7 +25,7 @@ export default function HomeServicesScroll() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let current = -1;
-    let visible = true;
+    let visible = false;
     let stickyTop = 0;
     let stickyStep = 0;
     const measure = () => {
@@ -61,12 +61,12 @@ export default function HomeServicesScroll() {
       if (nextActive !== current) { current = nextActive; setActive(nextActive); }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const resize = () => { measure(); schedule(); };
+    const resize = () => { if (visible) { measure(); schedule(); } };
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) { (entry.target as HTMLElement).dataset.revealed = "true"; observer.unobserve(entry.target); }
     }), { threshold: 0.1 });
     stages.forEach((stage) => observer.observe(stage));
-    const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) schedule(); }, { rootMargin: "200px 0px" });
+    const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) resize(); }, { rootMargin: "200px 0px" });
     visibility.observe(track);
     const sizing = new ResizeObserver(resize);
     stages.forEach(stage => sizing.observe(stage.firstElementChild!));

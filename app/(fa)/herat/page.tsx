@@ -211,10 +211,13 @@ export default function HeratPage() {
                 </div>
 
                 <div className={ui.mapFrame}>
+                  {/* The static map already used on the contact page, so this
+                      page shows where the office is instead of an empty grid. */}
                   <MapEmbed
                     title={`موقعیت دفتر ${companyInfo.brandName} در هرات`}
                     src="https://www.openstreetmap.org/export/embed.html?bbox=62.1851%2C34.3423%2C62.2051%2C34.3623&layer=mapnik&marker=34.3523%2C62.1952"
                     href="https://www.openstreetmap.org/?mlat=34.3523&mlon=62.1952#map=16/34.3523/62.1952"
+                    previewSrc="/images/contact-reference/herat-map.webp"
                     minHeight={220}
                   />
                 </div>

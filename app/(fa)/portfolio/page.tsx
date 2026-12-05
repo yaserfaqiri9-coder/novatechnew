@@ -1,4 +1,6 @@
 import JsonLd from "@/components/JsonLd";
+import Link from "next/link";
+import launchStyles from "@/components/launches/Launches.module.css";
 import PortfolioBoard from "@/components/portfolio/PortfolioBoard";
 import PortfolioIntro from "@/components/portfolio/PortfolioIntro";
 import styles from "@/components/portfolio/Portfolio.module.css";
@@ -33,11 +35,24 @@ const itemListSchema = {
   })),
 };
 
-/** Counted from the published portfolio itself, so the figures cannot drift. */
+/**
+ * Counted from the published portfolio itself, so the figures cannot drift.
+ *
+ * The labels are scoped to this page on purpose. /about publishes the
+ * company-wide total of delivered systems (DELIVERED_PROJECTS, confirmed by the
+ * owner), and this board is a selection of those projects, not the total. With
+ * the old labels ("سیستم تحویل شده") a reader compared 9 here with "بیش از ۱۰۰"
+ * on the about page and saw two different numbers for one claim. "حوزه کاری"
+ * also read as the same measure as the about page's six software domains, while
+ * it actually counted portfolio categories. Each number now says what it counts.
+ */
+const softwareCount = portfolioData.filter((item) => item.kind === "software").length;
+const websiteCount = portfolioData.filter((item) => item.kind === "website").length;
+
 const stats = [
-  { value: `${portfolioData.filter((item) => item.kind === "software").length}+`, label: "سیستم تحویل شده" },
-  { value: `${portfolioData.filter((item) => item.kind === "website").length}`, label: "وب سایت" },
-  { value: `${new Set(portfolioData.map((item) => item.category)).size}`, label: "حوزه کاری" },
+  { value: `${softwareCount}`, label: "نرم‌افزار در نمونه‌کارها" },
+  { value: `${websiteCount}`, label: "وب‌سایت در نمونه‌کارها" },
+  { value: `${portfolioData.length}`, label: "مجموع نمونه‌کارها" },
 ];
 
 export default function PortfolioPage() {
@@ -71,6 +86,9 @@ export default function PortfolioPage() {
 
       <div className={styles.page}>
         <PortfolioIntro stats={stats} />
+        <div className={launchStyles.inner} style={{ padding: "0 24px 24px", textAlign: "center" }}>
+          <Link href="/successful-launches" className={launchStyles.allLink}>پوسترهای راه‌اندازی موفق سیستم‌ها ←</Link>
+        </div>
         <PortfolioBoard />
       </div>
     </>

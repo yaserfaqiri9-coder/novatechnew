@@ -51,6 +51,12 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ["lucide-react"],
+    // The app has no root layout (every page lives in a route group: (fa),
+    // en, ps), so an unmatched URL cannot be composed from a layout and
+    // falls back to Next's built-in English 404. global-not-found bypasses
+    // the layout tree and returns the site's own Persian 404 document,
+    // with a 404 status, for every URL that matches no route.
+    globalNotFound: true,
   },
   // 301 is used explicitly instead of `permanent: true` (which emits 308).
   // Both are permanent to Google, but 301 is what every third-party SEO
@@ -140,6 +146,13 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "no-store" }],
       },
       {
+        // Generated from the same data as the pages, so it changes with a
+        // release. An hour at the edge is enough for an AI crawler that reads it
+        // once a session, and short enough that it never describes an old site.
+        source: "/llms.txt",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=3600" }],
+      },
+      {
         // Hashed filenames are not used here, but these assets are content-stable
         // and cheap to bust by renaming, so a long immutable TTL is safe.
         source: "/fonts/:path*",
@@ -162,9 +175,35 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // HTML pages only: the pattern matches paths that contain no dot, so
+        // /images/*, /fonts/*, /_next/static/*, /robots.txt and /sitemap.xml
+        // keep the asset rules above, and /api/ is excluded by name.
+        //
+        // Without this, Next marks a prerendered page
+        // `Cache-Control: s-maxage=31536000`, and a CDN rule that respects the
+        // origin header would hold that page for a year. Nginx already rewrites
+        // that header to ten minutes on the server; stating it here means the
+        // build cannot hand a CDN a year-long TTL even if the proxy is
+        // replaced. `max-age=0` keeps browsers revalidating, so a release is
+        // visible immediately through ETag.
+        source: "/:path((?!api/)(?!.*\\..*).*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=600, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "Content-Security-Policy", value: CSP },
+          // HSTS: the site is HTTPS-only (http:// is already 301'd to https).
+          // Two years, subdomains included — www redirects to the apex, so no
+          // subdomain is ever served over plain HTTP. `preload` is deliberately
+          // left off: adding the domain to the browser preload list is a
+          // one-way decision that must be requested by the owner.
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },

@@ -5,7 +5,11 @@ import { companyInfo } from "@/lib/site-content";
 import styles from "./CorporateDesign.module.css";
 
 export default function WebDesignHero({ homepage = false }: { homepage?: boolean }) {
-  const Heading = "h1";
+  // The home page owns its own h1 (see HomeClient); this block is one section of
+  // that page, so it must not claim the document heading. On /web-design the
+  // same block is the page's subject and stays the h1. Styling is identical
+  // either way: the class does not change with the tag.
+  const Heading = homepage ? "h2" : "h1";
   const orderHref = "#order";
 
   return (

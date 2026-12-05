@@ -114,6 +114,29 @@ const timelineItems = [
 /** What the team does end to end, as chips under the hero lead. */
 const heroScope = ["تحلیل فرایند", "طراحی دیتابیس", "انتقال اطلاعات", "آموزش و پشتیبانی"];
 
+/**
+ * The three steps every project goes through. They used to sit on the home page
+ * beside the intro statement; the timeline above says when things happened, so
+ * this belongs here — it says how the work is done.
+ */
+const methodSteps = [
+  {
+    number: "۰۱",
+    title: "اول می‌فهمیم",
+    text: "فرآیند مالی و عملیاتی شما را بررسی می‌کنیم؛ راهکار از شناخت مسئله شروع می‌شود.",
+  },
+  {
+    number: "۰۲",
+    title: "منسجم می‌سازیم",
+    text: "دیتابیس، نرم‌افزار و سایت را در یک مسیر می‌بینیم؛ برای اطلاعات منظم و کار روزانه ساده‌تر.",
+  },
+  {
+    number: "۰۳",
+    title: "کنار شما می‌مانیم",
+    text: "با انتقال اطلاعات، آموزش و پشتیبانی، راهکار را به بخشی از جریان واقعی کار تبدیل می‌کنیم.",
+  },
+];
+
 /** Office photos for the hero slider, in order. */
 const heroSlides: HeroSlide[] = [
   {
@@ -225,6 +248,37 @@ export default function Page() {
         </div>
       </section>
 
+      {/* ---- Method: how the work is done ----------------------------------- */}
+      <section className={`${ui.section} ${ui.container}`} aria-labelledby="about-method-title">
+        <div className={about.sectionHead}>
+          <div>
+            <p className={ui.eyebrow}>روش کار</p>
+            <h2 id="about-method-title" className={ui.sectionTitle}>
+              سه مرحله‌ای که هر راهکار از آن می‌گذرد
+            </h2>
+          </div>
+          <p className={about.sectionHeadText}>
+            همین مسیر در هر پروژه تکرار می‌شود: از بررسی جریان مالی و عملیاتی تا آموزش کاربران و
+            ماندن در کنار تیم شما.
+          </p>
+        </div>
+
+        <ol className={about.method}>
+          {methodSteps.map((step) => (
+            <li key={step.number} className={about.methodStep}>
+              <span className={about.methodNumber} aria-hidden="true">{step.number}</span>
+              <h3 className={about.methodTitle}>{step.title}</h3>
+              <p className={about.methodText}>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <blockquote className={about.quote}>
+          <p>«{companyInfo.founderQuote}»</p>
+          <cite>تیم {companyInfo.brandName}</cite>
+        </blockquote>
+      </section>
+
       {/* ---- Products and services ----------------------------------------- */}
       <section className={`${ui.section} ${ui.container}`} aria-labelledby="about-expertise-title">
         <div className={about.split}>
@@ -334,6 +388,9 @@ export default function Page() {
               <Link href="/herat" className={ui.cardMore}>دفتر نواتیک در هرات</Link>
               <Link href="/contact" className={ui.cardMore}>درخواست مشاوره</Link>
             </span>
+            <p className={about.memberLinks} dir="ltr">
+              <a href="https://techbehemoths.com/company/novatech-technology-solutions" target="_blank" rel="noopener" data-techbehemoths-verification>Verified on TechBehemoths</a>
+            </p>
           </div>
         </div>
       </section>

@@ -1,7 +1,10 @@
+import { contentModified } from "@/lib/content-dates";
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site-content";
 import { blogArticles } from "@/lib/blog-content";
 import { caseStudies } from "@/lib/case-studies";
+import { successfulLaunches } from "@/lib/successful-launches";
+import { clientAppreciations, standaloneAppreciations } from "@/lib/client-appreciations";
 import { services } from "@/lib/services";
 import {
   mashalContentDate,
@@ -47,12 +50,24 @@ const staticRoutes: Route[] = [
 const languageAlternates = { languages: Object.fromEntries(Object.entries(mashalLanguageAlternates).map(([language, path]) => [language, `${siteUrl}${path}`])) };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const entries: MetadataRoute.Sitemap = [
+    { url: `${siteUrl}/client-appreciations`, changeFrequency: "monthly", priority: 0.6,
+      images: clientAppreciations.map((document) => `${siteUrl}${document.originalImage}`) },
+    ...standaloneAppreciations.map((document) => ({
+      url: `${siteUrl}/client-appreciations/${document.id}`, changeFrequency: "yearly" as const,
+      priority: 0.5, images: [`${siteUrl}${document.originalImage}`],
+    })),
     ...staticRoutes.map(({ path, priority, changeFrequency }) => ({
       url: `${siteUrl}${path}`,
       changeFrequency,
       priority,
     })),
+    {
+      url: `${siteUrl}/successful-launches`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      images: successfulLaunches.flatMap((launch) => launch.posters.map((poster) => `${siteUrl}${poster.src}`)),
+    },
     ...services.map((service) => ({
       url: `${siteUrl}${service.path}`,
       ...(service.key === "oil-and-gas-software"
@@ -93,4 +108,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     })),
   ];
+  return entries.map((entry) => {
+    const revised = contentModified[new URL(entry.url).pathname];
+    return revised ? { ...entry, lastModified: revised } : entry;
+  });
 }

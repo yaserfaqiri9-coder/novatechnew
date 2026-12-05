@@ -1,14 +1,15 @@
 import type { ServiceKey } from "@/lib/services";
 import { mashalCaseStudy } from "@/lib/mashal-case-study";
 import portfolioData from "@/lib/portfolio-data.json";
+import { clientProfiles } from "@/lib/client-profiles";
 
 /**
  * Case studies for systems Novatech has actually built and delivered. The
  * screenshots, capability lists and summaries here come from the project's own
  * portfolio data — nothing is invented.
  *
- * Except for the explicitly owner-approved Fawad Siddiqi name and usage,
- * client identities are omitted. Also absent: contract values, user
+ * Client identities appear only with owner approval, including Fawad Siddiqi
+ * and the profiles in client-profiles.ts. Also absent: contract values, user
  * counts, percentage improvements and delivery dates. None of that is recorded
  * anywhere in the project, and a case study is worth nothing if part of it is
  * guessed. `outcome` describes what the delivered system does for the operator,
@@ -552,6 +553,23 @@ for (const item of portfolioData.filter((project) => project.kind === "website" 
     mobileImageAlt: `نمایش موبایل ${item.title}`,
     websiteUrl: item.link,
     services: ["web-design"],
+  });
+}
+
+// Customer profiles publish only evidence-backed scope and capabilities.
+// Unknown modules and measured results are explicitly kept out.
+for (const profile of clientProfiles) {
+  caseStudies.push({
+    slug: profile.slug,
+    title: profile.title,
+    seoTitle: `${profile.title} | مشتریان نواتیک`,
+    industry: profile.industry,
+    location: "افغانستان",
+    summary: profile.summary,
+    desktopImage: profile.image,
+    desktopImageAlt: `لوگوی ${profile.title}`,
+    problem: profile.problem, solution: profile.solution, capabilities: profile.capabilities,
+    outcome: profile.outcome, services: profile.services, websiteUrl: profile.websiteUrl,
   });
 }
 

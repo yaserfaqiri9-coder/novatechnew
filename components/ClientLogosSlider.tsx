@@ -17,6 +17,9 @@ import styles from "./ClientLogosSlider.module.css";
  * new logos must be prepared the same way.
  */
 const clientLogos: { src: string; w: number; h: number; name?: string }[] = [
+  { src: "/images/client/belal-yousof-nazari.webp", w: 227, h: 240, name: "شرکت بلال یوسف نظری" },
+  { src: "/images/client/ayub-ansar.webp", w: 240, h: 238, name: "کشتارگاه ایوب انصار" },
+  { src: "/images/client/alshefa-eye-hospital.webp", w: 240, h: 239, name: "بیمارستان تخصصی چشم الشفا" },
   { src: "/images/client/9a.webp", w: 302, h: 170, name: "Super Cola" },
   { src: "/images/client/client-20.webp", w: 432, h: 110, name: "گروپ کمپنی‌های صدیقی" },
   { src: "/images/client/client-18.webp", w: 432, h: 74, name: "Telionix" },

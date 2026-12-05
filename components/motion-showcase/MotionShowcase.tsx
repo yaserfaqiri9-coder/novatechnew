@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import MotionCard from "./MotionCard";
-import HeroWave from "../HeroWave";
 import { MOTION, TRACK_COPIES } from "./config";
 import type { Poster } from "./data";
 import styles from "./motion-showcase.module.css";
@@ -48,7 +47,7 @@ const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
  * `posters` comes from the server (see MotionShowcaseSection): the case-study
  * catalogue it is drawn from stays out of the client bundle.
  */
-export default function MotionShowcase({ posters }: { posters: Poster[] }) {
+export default function MotionShowcase({ posters, waveTop, waveBottom }: { posters: Poster[]; waveTop: ReactNode; waveBottom: ReactNode }) {
   const cards = useMemo(() => buildCards(posters), [posters]);
   const rootRef = useRef<HTMLElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -314,7 +313,7 @@ export default function MotionShowcase({ posters }: { posters: Poster[] }) {
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       if (inView) { prepare(); play(); } else pause();
-    }, { rootMargin: "400px 0px" });
+    }, { rootMargin: "100px 0px" });
     const resize = new ResizeObserver(() => { if (started) measure(); });
     observer.observe(root);
     resize.observe(viewport);
@@ -357,7 +356,7 @@ export default function MotionShowcase({ posters }: { posters: Poster[] }) {
       className={`${styles.section} defer-render`}
       aria-labelledby="motion-showcase-title"
     >
-      <HeroWave palette="legacy" className={styles.waveTop} background="#050033" />
+      {waveTop}
       <div className={`${styles.surface} brand-gloss`}>
       <div className={`${styles.inner} ${revealed ? styles.revealed : ""}`}>
         <header className={styles.heading}>
@@ -403,7 +402,7 @@ export default function MotionShowcase({ posters }: { posters: Poster[] }) {
           سوپرمارکت، رستورانت، پمپ استیشن و حضور و غیاب.
         </p>
       </div>
-      <HeroWave palette="legacy" className={styles.waveBottom} background="#ffffff" />
+      {waveBottom}
       </div>
     </section>
   );

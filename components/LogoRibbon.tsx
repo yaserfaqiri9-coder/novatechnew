@@ -40,7 +40,9 @@ export default function LogoRibbon({ children, className }: { children: ReactNod
       }
       update();
     };
-    const measure = () => { cycleWidth = Math.max(1, track.getBoundingClientRect().width / 2); };
+    const measure = ([entry]: ResizeObserverEntry[]) => {
+      cycleWidth = Math.max(1, (entry.borderBoxSize?.[0]?.inlineSize ?? entry.contentRect.width) / 2);
+    };
     const move = (pixels: number) => {
       if (!animation) return;
       const next = Number(animation.currentTime ?? 0) + pixels * duration / cycleWidth;
@@ -116,7 +118,6 @@ export default function LogoRibbon({ children, className }: { children: ReactNod
     track.querySelectorAll("li").forEach(item => decorations.observe(item));
     const resize = new ResizeObserver(measure);
     configure();
-    measure();
     observer.observe(root);
     resize.observe(track);
     root.addEventListener("pointerdown", down);

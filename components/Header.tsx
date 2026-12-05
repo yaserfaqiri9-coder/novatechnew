@@ -1,8 +1,7 @@
-"use client";
+﻿"use client";
 import Image from "next/image";
-import Link from "next/link";
 import IntentLink from "@/components/IntentLink";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { companyInfo } from "@/lib/site-content";
 
@@ -69,14 +68,8 @@ export function NavBadge({ className }: { className?: string }) {
   );
 }
 
-type NetworkInformation = { saveData?: boolean; effectiveType?: string };
-
-/** Every page the menus lead to; prefetched once the visitor's page is idle. */
-const menuRoutes = ["/", ...[...products, ...services, ...flatLinks].map((item) => item.href)];
-
 export default function Header() {
   const path = usePathname();
-  const router = useRouter();
   const [menuRequested, setMenuOpen] = useState(false);
   const [menuPath, setMenuPath] = useState(path);
   const menuOpen = menuRequested && menuPath === path;
@@ -153,30 +146,6 @@ export default function Header() {
     };
   }, []);
 
-  // Menu links prefetch on intent only (see IntentLink), which still leaves a
-  // round trip on a tap. Once the page has loaded and gone idle, every menu
-  // route is prefetched so any navigation from the menus renders immediately.
-  // Every page is static and its prefetch is a few KB, but data-saver and
-  // slow-connection visitors keep the intent-only behaviour.
-  useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
-    if (connection?.saveData || /(^|-)[23]g$/.test(connection?.effectiveType ?? "")) return;
-    let cancel = () => {};
-    const prefetchAll = () => { for (const href of menuRoutes) router.prefetch(href); };
-    const schedule = () => {
-      if ("requestIdleCallback" in window) {
-        const id = window.requestIdleCallback(prefetchAll, { timeout: 4000 });
-        cancel = () => window.cancelIdleCallback(id);
-      } else {
-        const id = setTimeout(prefetchAll, 1500);
-        cancel = () => clearTimeout(id);
-      }
-    };
-    if (document.readyState === "complete") schedule();
-    else window.addEventListener("load", schedule, { once: true });
-    return () => { window.removeEventListener("load", schedule); cancel(); };
-  }, [router]);
-
   useEffect(() => {
     if (menuOpen) {
       const previous = document.body.style.overflow;
@@ -218,9 +187,9 @@ export default function Header() {
                       </details>
                     </li>
                     <li className={styles.item}>
-                      <Link href="/portfolio" className={styles.link} aria-current={current("/portfolio")}>
+                      <IntentLink href="/portfolio" className={styles.link} aria-current={current("/portfolio")}>
                         <span className={`${styles.icon} ${styles.iconStar}`}><StarIcon /></span>نمونه‌کارها
-                      </Link>
+                      </IntentLink>
                     </li>
                     <li className={styles.item}>
                       <details ref={productsMenu} name="desktop-navigation" className={styles.dropdown}>
@@ -239,34 +208,34 @@ export default function Header() {
               </div>
 
               <div className={styles.logoCol}>
-                <Link href="/" className={styles.logo} aria-label={`${companyInfo.brandName} — صفحه اصلی`}>
+                <IntentLink href="/" className={styles.logo} aria-label={`${companyInfo.brandName} — صفحه اصلی`}>
                   <span className={styles.circle}>
                     <span className={styles.circleInside} />
                     <span className={styles.circleMark} aria-hidden="true" />
                   </span>
                   <span className={styles.logotype}>
-                    <Image src="/images/brand/novatech-wordmark-navy.webp" alt={`${companyInfo.brandName} — ${companyInfo.nameFa}`} width={640} height={241} priority sizes="120px" />
+                    <Image src="/images/brand/novatech-wordmark-navy.webp" alt={`${companyInfo.brandName} — ${companyInfo.nameFa}`} width={640} height={241} loading="eager" sizes="120px" />
                   </span>
-                </Link>
+                </IntentLink>
               </div>
 
               <div className={`${styles.side} ${styles.left}`}>
                 <nav className={styles.navContainer} aria-label="منوی تکمیلی">
                   <ul className={styles.nav}>
                     <li className={styles.item}>
-                      <Link href="/blog" className={`${styles.link} ${styles.leap}`} aria-current={current("/blog")}>
+                      <IntentLink href="/blog" className={`${styles.link} ${styles.leap}`} aria-current={current("/blog")}>
                         <span className={`${styles.icon} ${styles.iconLeap}`}><LeapIcon /></span>مقالات
-                      </Link>
+                      </IntentLink>
                     </li>
-                    <li className={styles.item}><Link href="/about" className={styles.link} aria-current={current("/about")}>درباره ما</Link></li>
-                    <li className={styles.item}><Link href="/contact" className={styles.link} aria-current={current("/contact")}>تماس با ما</Link></li>
+                    <li className={styles.item}><IntentLink href="/about" className={styles.link} aria-current={current("/about")}>درباره ما</IntentLink></li>
+                    <li className={styles.item}><IntentLink href="/contact" className={styles.link} aria-current={current("/contact")}>تماس با ما</IntentLink></li>
                   </ul>
                 </nav>
                 <div className={styles.btns}>
-                  <Link href="/contact" className={styles.request}>
+                  <IntentLink href="/contact" className={styles.request}>
                     <span>درخواست مشاوره</span>
                     <NavBadge className={styles.requestBadge} />
-                  </Link>
+                  </IntentLink>
                 </div>
               </div>
             </div>

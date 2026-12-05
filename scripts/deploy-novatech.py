@@ -63,6 +63,8 @@ try:
   try:get('http://127.0.0.1:4199/');break
   except Exception:time.sleep(1)
  check('http://127.0.0.1:4199')
+ # Candidate content is captured before activation; no IndexNow submissions here.
+ subprocess.run(['node',str(new/'scripts/indexnow.mjs'),'capture','--base','http://127.0.0.1:4199','--output',str(backup/'indexnow-candidate.json')],check=True)
 finally:
  process.terminate();process.wait(timeout=30);log.close()
 record={'old':str(old),'new':str(new),'backup':str(backup),'git':subprocess.check_output(['git','rev-parse','HEAD'],cwd=work,text=True).strip(),'build':(new/'.next/BUILD_ID').read_text().strip(),'status':'PREPARED'}
@@ -71,6 +73,8 @@ def point(target):
  temporary=site/('current-'+stamp+'.tmp')
  os.symlink(target,temporary);os.replace(temporary,current)
 def restart():subprocess.run(['systemctl','restart',service],check=True)
+# Capture before activation; a failed snapshot must not restart the live site.
+subprocess.run(['node',str(new/'scripts/indexnow.mjs'),'capture','--base','https://novatechsoft.com','--output',str(backup/'indexnow-before.json')],check=True)
 try:
  point(new);restart()
  for attempt in range(30):
@@ -85,3 +89,12 @@ finally:
  (backup/'deployment.json').write_text(json.dumps(record,indent=2))
  (work/'qa-artifacts/deployment.json').write_text(json.dumps(record,indent=2))
  print(json.dumps(record,indent=2))
+
+# Search notification is post-publication. A search-engine or CDN failure must
+# not roll back a healthy website. Snapshots remain available for safe retry.
+if record['status']=='DEPLOYED_SMOKE_VERIFIED':
+ notification=subprocess.run(['node',str(new/'scripts/indexnow.mjs'),'submit','--before',str(backup/'indexnow-before.json'),'--candidate',str(backup/'indexnow-candidate.json'),'--state',str(site/'indexnow-state.json')])
+ record['indexnow']='ACCEPTED' if notification.returncode==0 else 'PENDING_RETRY'
+ (backup/'deployment.json').write_text(json.dumps(record,indent=2))
+
+ (work/'qa-artifacts/deployment.json').write_text(json.dumps(record,indent=2))

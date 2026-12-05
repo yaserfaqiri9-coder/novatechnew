@@ -44,10 +44,10 @@ export default function RelatedLinks({
   const reading = blogArticles
     .filter((article) => article.relatedService === serviceKey)
     .slice(0, 3);
-  const proof = (caseStudySlugs ?? [])
+  const proof = [...new Set([...(caseStudySlugs ?? []), ...caseStudies.filter((study) => study.services.includes(serviceKey)).map((study) => study.slug)])]
     .map((slug) => caseStudies.find((study) => study.slug === slug))
     .filter((study): study is (typeof caseStudies)[number] => Boolean(study))
-    .slice(0, 2);
+    ;
 
   return (
     <section

@@ -1,4 +1,6 @@
 import MashalDetails from "@/components/mashal/MashalDetails";
+import ClientProfile from "@/components/portfolio/ClientProfile";
+import { clientProfiles } from "@/lib/client-profiles";
 import MashalFlow from "@/components/mashal/MashalFlow";
 import Image from "next/image";
 import Link from "next/link";
@@ -80,6 +82,27 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   ];
 
   const relatedServices = study.services.map((key) => serviceByKey[key]);
+
+  const profile = clientProfiles.find((item) => item.slug === slug);
+  if (profile) {
+    return <>
+      <JsonLd data={graph(
+        webPageSchema({ path: `/portfolio/${slug}`, name: profile.title, description: profile.summary }),
+        breadcrumbSchema(breadcrumbs),
+        {
+          "@type": "CreativeWork", "@id": `${siteUrl}/portfolio/${slug}#project`,
+          name: profile.title, description: profile.summary, inLanguage: "fa-AF",
+          creator: { "@id": `${siteUrl}/#organization` },
+          keywords: profile.capabilities,
+          isRelatedTo: relatedServices.map((service) => ({
+            "@type": "Service", "@id": `${siteUrl}${service.path}#service`,
+            name: service.navLabel, url: `${siteUrl}${service.path}`,
+          })),
+        },
+      )} />
+      <ClientProfile profile={profile} />
+    </>;
+  }
 
   // Software Novatech built is presented as a product page; websites and the
   // Mashal implementation keep the case-study layout below.

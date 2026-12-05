@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
 import { ArrowLeft, Check, X } from "lucide-react";
 import ProductDemoSection from "./ProductDemoSection";
 import ProductIcon from "./ProductIcon";
@@ -27,6 +28,8 @@ const faNum = (value: number) => String(value).replace(/\d/g, (digit) => "۰۱۲
 export default function SoftwareProductPage({ product, related, formSource, children }: {
   product: ProductPageContent; related: Related[]; services?: Related[]; formSource: string; children?: ReactNode;
 }) {
+  // Both hero actions use Bold; discovering it late rewraps them on phones.
+  preload("/fonts/IRANYekanXFaNum-Bold.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   const poster = { ...product.image, src: showcasePoster[product.slug] ?? product.image.src };
   const hero = productHeroes[product.slug];
   const steps = product.workflow?.slice(0, 3) ?? [];
@@ -124,7 +127,12 @@ export default function SoftwareProductPage({ product, related, formSource, chil
 
       {/* ---- Operating steps ----------------------------------------------- */}
       {steps.length > 0 && (
-        <section className={styles.steps} aria-label="مسیر کار در سیستم">
+        <section className={styles.steps} aria-labelledby="product-steps-title">
+          {/* The three steps are h3s with no h2 above them, which made the page
+              jump from h1 straight to h3. The heading is visually hidden so the
+              section looks exactly as designed; the accessible name replaces
+              the old aria-label. */}
+          <h2 id="product-steps-title" className="sr-only">مسیر کار در {product.name}</h2>
           <div className={`${styles.shell} ${styles.stepRow}`}>
             {steps.map((step, index) => (
               <div key={step.step} className={styles.step}>

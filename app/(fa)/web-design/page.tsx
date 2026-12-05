@@ -1,3 +1,4 @@
+import RelatedLinks from "@/components/RelatedLinks";
 import CorporateDesign from "@/components/web-design/CorporateDesign";
 
 import JsonLd from "@/components/JsonLd";
@@ -63,6 +64,7 @@ export default function Page() {
         )}
       />
       <CorporateDesign faq={webDesignFaq} />
+      <RelatedLinks serviceKey={service.key} caseStudySlugs={service.caseStudies} compact />
     </>
   );
 }

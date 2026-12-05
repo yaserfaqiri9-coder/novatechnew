@@ -1,0 +1,25 @@
+/** Real editorial revision dates, including changed related-project lists. Never build time. */
+export const contentModified: Record<string, string> = {
+  "/": "2026-12-03",
+  "/portfolio": "2026-12-03",
+  "/successful-launches": "2026-12-03",
+  "/software-solutions": "2026-12-03",
+  "/database-solutions": "2026-12-03",
+  "/business-systems": "2026-12-03",
+  "/erp": "2026-12-03",
+  "/web-design": "2026-12-03",
+  "/portfolio/oil-and-gas-management-system": "2026-12-03",
+  "/portfolio/le-petit-isenburg": "2026-12-03",
+  "/portfolio/ariana-motor": "2026-12-03",
+  "/portfolio/noor-al-madinah-hospital": "2026-12-03",
+  "/portfolio/telionix": "2026-12-03",
+  "/portfolio/belal-yousof-nazari": "2026-12-03",
+  "/portfolio/ayub-ansar": "2026-12-03",
+  "/portfolio/alshefa-eye-hospital": "2026-12-03",
+  "/portfolio/wesal-travel": "2026-12-03",
+  "/portfolio/arg-company": "2026-12-03",
+  "/portfolio/wassa": "2026-12-03",
+  "/portfolio/zaitoon-zamarrod": "2026-12-03",
+  "/portfolio/qaderi-motorcycle": "2026-12-03",
+  "/portfolio/mirwais-yaqoobi": "2026-12-03"
+};

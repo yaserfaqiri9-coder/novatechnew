@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 /**
@@ -17,6 +18,7 @@ export default function MapEmbed({
   href,
   className = "",
   minHeight = 340,
+  previewSrc,
 }: {
   src: string;
   title: string;
@@ -24,6 +26,13 @@ export default function MapEmbed({
   href: string;
   className?: string;
   minHeight?: number;
+  /**
+   * A static picture of the same place, shown until the live map is asked for.
+   * Without it the box was an empty grid that read as a broken map on the page
+   * whose whole subject is the office location; with it the visitor sees the
+   * location immediately and still pays nothing for the ~1.8MB embed.
+   */
+  previewSrc?: string;
 }) {
   const [loaded, setLoaded] = useState(false);
 
@@ -47,18 +56,37 @@ export default function MapEmbed({
       className={`group relative flex w-full flex-col items-center justify-center gap-3 bg-slate-50 text-center transition-colors hover:bg-slate-100 ${className}`}
       style={{ minHeight }}
     >
-      {/* Decorative stand-in for the map tiles: a plain grid and a marker, so
-          the box reads as a map before a single byte has been fetched. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-70"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgb(148 163 184 / 22%) 1px, transparent 1px)," +
-            "linear-gradient(to bottom, rgb(148 163 184 / 22%) 1px, transparent 1px)",
-          backgroundSize: "34px 34px",
-        }}
-      />
+      {/* Decorative stand-in: a real picture of the location when one is
+          available, otherwise a plain grid with a marker, so the box still
+          reads as a map before a single tile has been fetched. */}
+      {previewSrc ? (
+        <>
+          <Image
+            src={previewSrc}
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="(max-width: 768px) 100vw, 380px"
+            loading="lazy"
+            className="pointer-events-none object-cover"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-white/45"
+          />
+        </>
+      ) : (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-70"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgb(148 163 184 / 22%) 1px, transparent 1px)," +
+              "linear-gradient(to bottom, rgb(148 163 184 / 22%) 1px, transparent 1px)",
+            backgroundSize: "34px 34px",
+          }}
+        />
+      )}
       <span
         aria-hidden="true"
         className="relative flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white shadow-md transition-transform group-hover:scale-105"

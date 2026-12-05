@@ -75,11 +75,19 @@ test("home page FAQ markup and visible FAQ come from one array", () => {
   assert.doesNotMatch(section, /"use client"/, "the FAQ must stay server-rendered");
 });
 
-test("homepage introduction has a visible local-company H1 and linked service context", () => {
+test("the home page has one h1, before every section heading, and keeps the intro block as h2", () => {
   const imageHero = read("components/HomeHero.tsx");
   const introduction = read("components/web-design/WebDesignHero.tsx");
-  assert.doesNotMatch(imageHero, /<h1\b/, "the image hero must not be the only, hidden H1");
-  assert.match(introduction, /const Heading = "h1"/);
+  const home = read("app/(fa)/HomeClient.tsx");
+  assert.doesNotMatch(imageHero, /<h1\b/, "the image hero must not carry the document heading");
+  // The hero is a photograph with no text (an owner decision), so the page's one
+  // h1 is served to crawlers and assistive tech but visually hidden, and it must
+  // come before the first section. Previously the only h1 came from the
+  // web-design block 8,000px down the page, at 23px: smaller than the five h2s
+  // above it, which inverted the heading order of the whole page.
+  assert.match(home, /<h1 className="sr-only">/);
+  assert.ok(home.indexOf("<h1") < home.indexOf("<HomeHero"), "the h1 must precede the hero section");
+  assert.match(introduction, /const Heading = homepage \? "h2" : "h1"/, "the web-design block is the page h1 only on /web-design");
   assert.match(introduction, /homepage \? `\$\{companyInfo\.brandName\}؛ شرکت نرم‌افزاری و تکنالوژی در \$\{companyInfo\.addressCity\}، افغانستان`/);
   assert.match(introduction, /href="\/business-systems"[\s\S]*href="\/erp"/);
 });

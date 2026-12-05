@@ -1,0 +1,63 @@
+.home, .page, .dialog { font-family: IranYekanRegular, sans-serif; font-weight: 400; }
+.home, .page { color: #092f2a; direction: rtl; }
+.sectionHeader h2, .pageHeader h1 { font-family: IranYekanHeavy, IranYekanBold, sans-serif; font-weight: 400; }
+.homeCardBody h3, .cardBody h2, .dialogHeader h2 { font-family: IranYekanBold, sans-serif; font-weight: 400; }
+.home { padding: clamp(40px, 5vw, 64px) 24px; background: #fff; }
+.inner { width: min(100%, 1200px); margin-inline: auto; }
+.sectionHeader { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.eyebrow, .sector { display: block; color: #37665d; font-size: 13px; line-height: 1.8; }
+.eyebrow { margin-bottom: 8px; }
+.sectionHeader h2, .pageHeader h1 { margin: 0; color: #092f2a; font-size: clamp(28px, 3vw, 40px); line-height: 1.6; }
+.sectionHeader p, .pageHeader p { max-width: 700px; margin: 12px 0 0; color: #49665f; line-height: 2; }
+.allLink { flex-shrink: 0; padding: 12px 18px; border: 1px solid #bdd9d0; border-radius: 8px; color: #092f2a; font-size: 14px; text-decoration: none; }
+.homeGrid, .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.homeCard, .card { overflow: hidden; border: 1px solid #dce8e3; border-radius: 14px; background: #fff; }
+.homeCard { color: inherit; text-decoration: none; transition: border-color 160ms ease, transform 160ms ease; }
+.homeCard:hover { border-color: #6ba593; transform: translateY(-3px); }
+.homeImage { display: flex; align-items: center; justify-content: center; height: 240px; padding: 12px; border-bottom: 1px solid #e6eeea; background: #f8faf9; }
+.homeImage img { display: block; width: auto; max-width: 100%; height: 100%; object-fit: contain; }
+.homeCardBody { padding: 20px; }
+.homeCardBody h3, .cardBody h2 { margin: 6px 0 12px; font-size: 18px; line-height: 1.8; }
+.textLink { color: #0a5747; font-size: 14px; line-height: 1.8; text-decoration: none; }
+a.textLink:hover, a.allLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page { padding: 32px 24px clamp(48px, 7vw, 96px); }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; color: #49665f; font-size: 13px; }
+.breadcrumb a { color: inherit; }
+.pageHeader { margin-bottom: 40px; }
+.pageHeader .textLink { display: inline-block; margin-top: 16px; }
+.gallery { align-items: start; }
+.card { scroll-margin-top: 110px; }
+.card:target { outline: 2px solid #16866b; outline-offset: 5px; }
+.posterLink { display: block; padding: 12px; background: #f5f8f6; text-decoration: none; }
+.poster { display: block; width: 100%; height: auto; object-fit: contain; }
+.enlarge { display: block; margin-top: 10px; color: #0a5747; font-size: 12px; text-align: center; }
+.cardBody { padding: 20px; }
+.cardBody p { margin: 0 0 16px; color: #49665f; font-size: 14px; line-height: 2; }
+.variants { display: flex; gap: 8px; margin-bottom: 16px; }
+.variants a { display: block; padding: 3px; border: 1px solid #cbded5; border-radius: 6px; background: #f8faf9; }
+.variants img { display: block; width: 44px; height: auto; object-fit: contain; }
+.dialog { position: fixed; inset: 0; width: min(92vw, 800px); max-width: none; max-height: 94dvh; margin: auto; padding: 0; overflow: auto; border: 1px solid #c8ddd4; border-radius: 14px; background: #fff; color: #092f2a; direction: rtl; }
+.dialog::backdrop { background: rgb(3 22 18 / 82%); }
+.dialogPanel { padding: 16px; }
+.dialogHeader, .dialogFooter { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.dialogHeader { margin-bottom: 16px; }
+.dialogHeader h2 { margin: 0; font-size: 16px; line-height: 1.8; }
+.close, .variantButtons button { min-height: 44px; padding: 8px 12px; border: 1px solid #bdd9d0; border-radius: 7px; background: #fff; color: #092f2a; font: inherit; font-size: 13px; cursor: pointer; }
+.close { flex-shrink: 0; }
+.fullPoster { display: block; width: 100%; height: auto; max-height: 72dvh; object-fit: contain; }
+.dialogFooter { flex-wrap: wrap; margin-top: 16px; }
+.variantButtons { display: flex; flex-wrap: wrap; gap: 8px; }
+.variantButtons button[aria-pressed="true"] { border-color: #092f2a; background: #092f2a; color: #fff; }
+.home a:focus-visible, .page a:focus-visible, .dialog a:focus-visible, .dialog button:focus-visible { outline: 3px solid #16866b; outline-offset: 4px; }
+@media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .homeGrid { gap: 16px; } }
+@media (max-width: 640px) {
+  .home, .page { padding-inline: 18px; }
+  .sectionHeader { align-items: start; flex-direction: column; }
+  .homeGrid, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .homeCard { display: grid; grid-template-columns: 105px minmax(0, 1fr); }
+  .homeImage { height: 150px; padding: 8px; border-bottom: 0; border-inline-end: 1px solid #e6eeea; }
+  .homeCardBody { align-self: center; padding: 16px; }
+  .homeCardBody h3 { font-size: 16px; }
+  .dialogPanel { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .homeCard { transition: none; } }

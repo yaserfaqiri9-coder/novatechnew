@@ -1,3 +1,4 @@
+import { contentModified } from "@/lib/content-dates";
 import { ROUTE_LABELS } from "@/lib/breadcrumbs";
 import { services } from "@/lib/services";
 import { companyInfo, companyNameFor, siteUrl } from "@/lib/site-content";
@@ -80,6 +81,9 @@ export const organizationSchema = {
   },
   image: `${siteUrl}/images/novatech-logo-social-v2.webp`,
   email: companyInfo.email,
+  // The verified Google Business Profile listing, so the organization node and
+  // the place the company is actually found on a map describe one entity.
+  hasMap: companyInfo.googleMapsUrl,
   description: companyInfo.shortDescription,
   telephone: [companyInfo.primaryPhoneHref, companyInfo.secondaryPhoneHref],
   address: postalAddress,
@@ -196,6 +200,7 @@ export function webPageSchema({
 }) {
   return {
     "@type": "WebPage",
+    ...(contentModified[path] ? { dateModified: contentModified[path] } : {}),
     "@id": `${siteUrl}${path}#webpage`,
     url: `${siteUrl}${path}`,
     name,

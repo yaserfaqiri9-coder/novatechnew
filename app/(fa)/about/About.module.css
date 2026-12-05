@@ -832,3 +832,71 @@ a:hover > .cardLink {
   .closingWork:hover,
   .member:hover .memberMedia img { transform: none; }
 }
+
+/* ---- method: the three steps that used to crowd the home page -------------- */
+.method {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.methodStep {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.methodNumber {
+  display: block;
+  margin-bottom: .55rem;
+  color: var(--link);
+  font-family: IranYekanBold, sans-serif;
+  font-size: .78rem;
+  letter-spacing: .08em;
+}
+
+.methodTitle {
+  margin: 0 0 .4rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.methodText {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 2;
+}
+
+.quote {
+  max-width: 48ch;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 2px solid var(--mint);
+}
+
+.quote p {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(.98rem, 1.3vw, 1.12rem);
+  font-weight: 500;
+  line-height: 2.05;
+}
+
+.quote cite {
+  display: block;
+  margin-top: .6rem;
+  color: var(--muted);
+  font-size: .82rem;
+  font-style: normal;
+}
+
+@media (max-width: 860px) {
+  .method { grid-template-columns: 1fr; gap: 0; }
+  .methodStep { padding: 1.1rem 0; }
+  .methodStep:last-child { border-bottom: 1px solid var(--line); }
+}

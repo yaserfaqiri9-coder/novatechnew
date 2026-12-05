@@ -63,3 +63,6 @@ __pycache__/
 /.claude/
 /.work/
 debug.log
+
+# pre-change source backups (never deploy)
+/backups/

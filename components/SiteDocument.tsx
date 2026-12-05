@@ -113,7 +113,9 @@ export default function SiteDocument({
         <main id="main-content" className="flex-grow">
           <MashalContext>{children}</MashalContext>
         </main>
-        <div lang="fa-AF" dir="rtl"><Footer /></div>
+        {/* This wrapper includes the footer's large top margin, leaving its
+            protruding wave and medallion inside the deferred render box. */}
+        <div lang="fa-AF" dir="rtl" className="defer-render"><Footer /></div>
         {/* Organization and WebSite are site-wide identity; pages add their own
             WebPage, BreadcrumbList and Service nodes that reference them by @id. */}
         <JsonLd data={graph(organizationSchema, websiteSchema)} />
