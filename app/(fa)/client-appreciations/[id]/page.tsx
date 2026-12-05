@@ -15,7 +15,8 @@ export async function generateMetadata({ params }: Props) {
   const { id } = await params;
   const document = standaloneAppreciations.find((item) => item.id === id);
   if (!document) notFound();
-  return buildMetadata({ title: `تقدیرنامه ${document.issuerName}`, description: document.subject, path: `/client-appreciations/${id}`, image: document.originalImage, imageAlt: document.alt, imageWidth: 1400, imageHeight: 1400 });
+  const description = `${document.subject} تصویر سند اصلی و متن بخش‌های خوانای تقدیرنامه در این صفحه آمده است.`;
+  return buildMetadata({ title: `تقدیرنامه ${document.issuerName}`, description, path: `/client-appreciations/${id}`, image: document.originalImage, imageAlt: document.alt, imageWidth: 1400, imageHeight: 1400 });
 }
 export default async function AppreciationPage({ params }: Props) {
   const { id } = await params;
@@ -23,8 +24,9 @@ export default async function AppreciationPage({ params }: Props) {
   if (!document) notFound();
   const path = `/client-appreciations/${id}`;
   const image = appreciationImageSchema(document);
+  const description = `${document.subject} تصویر سند اصلی و متن بخش‌های خوانای تقدیرنامه در این صفحه آمده است.`;
   return <>
-    <JsonLd data={graph({ ...webPageSchema({ path, name: `تقدیرنامه ${document.issuerName}`, description: document.subject }), primaryImageOfPage: { "@id": image["@id"] }, mainEntity: { "@id": image["@id"] } }, image,
+    <JsonLd data={graph({ ...webPageSchema({ path, name: `تقدیرنامه ${document.issuerName}`, description }), primaryImageOfPage: { "@id": image["@id"] }, mainEntity: { "@id": image["@id"] } }, image,
       breadcrumbSchema([{ name: "صفحه اصلی", path: "/" }, { name: "تقدیرنامه‌های مشتریان", path: "/client-appreciations" }, { name: document.issuerName, path }]),
     )} />
     <div className={launchStyles.page} dir="rtl"><div className={launchStyles.inner}>

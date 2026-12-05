@@ -56,11 +56,16 @@ export async function generateMetadata({ params }: CaseStudyPageProps) {
     });
   }
 
+  const profile = clientProfiles.find((item) => item.slug === slug);
+  const description = study.seoDescription ?? (profile
+    ? `${profile.summary} جزئیات این معرفی به دامنهٔ ثبت‌شده برای پروژه محدود است.`
+    : study.summary);
+
   return buildMetadata({
     fullTitle:
       study.seoTitle ?? `${study.title} | نمونه کار ${companyInfo.brandName}`,
     title: study.title,
-    description: study.seoDescription ?? study.summary,
+    description,
     path: `/portfolio/${study.slug}`,
     image: study.desktopImage,
     imageAlt: study.desktopImageAlt,

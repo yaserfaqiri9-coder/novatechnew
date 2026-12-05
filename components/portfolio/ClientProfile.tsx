@@ -39,25 +39,25 @@ export default function ClientProfile({ profile }: { profile: Profile }) {
           </div>
         </section>
         {([
-          ["???? ??????? ? ????? ?????", profile.problem],
-          ["?????? ??????", profile.solution],
-          ["??????? ?????", profile.capabilities],
-          ["?????? ?????? ???? ?????", profile.outcome],
+          ["چالش‌های ثبت‌شده پیش از پروژه", profile.problem],
+          ["راهکار اجراشده", profile.solution],
+          ["قابلیت‌های ثبت‌شده", profile.capabilities],
+          ["نتیجهٔ مستند پروژه", profile.outcome],
         ] as const).map(([heading, paragraphs], index) => <section key={heading} className={styles.related} aria-labelledby={`project-section-${index}`}>
           <h2 id={`project-section-${index}`}>{heading}</h2>
           {paragraphs.map((text) => <p key={text} className={styles.description}>{text}</p>)}
         </section>)}
         <section className={styles.related} aria-labelledby="project-evidence-title">
-          <h2 id="project-evidence-title">??????? ??????? ??? ?????????</h2>
+          <h2 id="project-evidence-title">مستندات این پروژه</h2>
           <p className={styles.description}>{profile.evidenceNote}</p>
-          <p>????? ?????? ?????: <time dateTime={contentModified[`/portfolio/${profile.slug}`]}>{contentModified[`/portfolio/${profile.slug}`]}</time></p>
-          {profile.websiteUrl && <a className={styles.back} href={profile.websiteUrl} target="_blank" rel="noopener noreferrer">??????? ???? {profile.title} ?</a>}
+          <p>تاریخ آخرین بازبینی: <time dateTime={contentModified[`/portfolio/${profile.slug}`]}>{contentModified[`/portfolio/${profile.slug}`]}</time></p>
+          {profile.websiteUrl && <a className={styles.back} href={profile.websiteUrl} target="_blank" rel="noopener noreferrer">وب‌سایت رسمی {profile.title} ↗</a>}
         </section>
         <section className={styles.related} aria-labelledby="project-services-title">
-          <h2 id="project-services-title">????? ????? ?? ??? ?????</h2>
+          <h2 id="project-services-title">خدمات مرتبط با این پروژه</h2>
           <div className={styles.cards}>{profile.services.map((key) => {
             const service = serviceByKey[key];
-            return <Link key={key} href={service.path} className={styles.card}><div><h3>{service.navLabel}</h3><p>{service.teaser}</p></div><span aria-hidden="true">?</span></Link>;
+            return <Link key={key} href={service.path} className={styles.card}><div><h3>{service.navLabel}</h3><p>{service.teaser}</p></div><span aria-hidden="true">←</span></Link>;
           })}</div>
         </section>
         {launch && <section className={styles.delivery} aria-labelledby="client-launch-title">

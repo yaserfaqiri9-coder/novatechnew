@@ -82,7 +82,19 @@ for (const route of paths) {
     }
   });
   for (const id of references) {
-    if (!defined.has(id)) fail(route, `reference to ${id} does not resolve on this page`);
+    if (defined.has(id)) continue;
+    // A page may point at an entity described by another canonical sitemap
+    // page (for example, an appreciation collection points to its project
+    // page). Resolve those graph IDs against the crawl set instead of
+    // incorrectly requiring every entity to be duplicated on this page.
+    let crossPageReference = false;
+    try {
+      const target = new URL(id);
+      crossPageReference = target.origin === ORIGIN && target.pathname !== route && paths.includes(target.pathname);
+    } catch {
+      // Relative and malformed IDs are not valid cross-page references.
+    }
+    if (!crossPageReference) fail(route, `reference to ${id} does not resolve on this page or another sitemap page`);
   }
 
   for (const node of nodes) {

@@ -37,11 +37,11 @@ const services = [
 ];
 
 const flatLinks = [
-  { href: "/portfolio", label: "نمونه کارها" },
-  { href: "/blog", label: "مقالات و راهنماها" },
-  { href: "/about", label: "درباره ما" },
-  { href: "/contact", label: "تماس با ما" },
-  { href: "/herat", label: "دفتر هرات" },
+  { href: "/portfolio", label: "نمونه کارها", en: "Portfolio", hrefEn: "/en/case-studies" },
+  { href: "/blog", label: "مقالات و راهنماها", en: "Articles (Dari)" },
+  { href: "/about", label: "درباره ما", en: "About Novatech", hrefEn: "/en" },
+  { href: "/contact", label: "تماس با ما", en: "Contact (Dari)" },
+  { href: "/herat", label: "دفتر هرات", en: "Herat office (Dari)" },
 ];
 
 const ServicesIcon = () => (
@@ -68,8 +68,19 @@ export function NavBadge({ className }: { className?: string }) {
   );
 }
 
-export default function Header() {
+export default function Header({ language = "fa-AF" }: { language?: "fa-AF" | "en-AF" | "ps-AF" }) {
   const path = usePathname();
+  const english = language === "en-AF";
+  const serviceHref = (href: string) => english ? ({
+    "/web-design": "/en/website-design-afghanistan",
+    "/software-solutions": "/en/software-development-afghanistan",
+    "/database-solutions": "/en/custom-database-development-afghanistan",
+    "/business-systems": "/en/erp-accounting-software-afghanistan",
+    "/erp": "/en/erp-accounting-software-afghanistan",
+    "/oil-and-gas-software": "/en/oil-and-gas-erp-afghanistan",
+  } as Record<string, string>)[href] ?? href : href;
+  const homeHref = english ? "/en" : "/";
+  const homeLabel = english ? "Home" : "صفحه اصلی";
   const [menuRequested, setMenuOpen] = useState(false);
   const [menuPath, setMenuPath] = useState(path);
   const menuOpen = menuRequested && menuPath === path;
@@ -160,7 +171,7 @@ export default function Header() {
 
   return (
     <>
-      <header ref={root} id="header" className={`${styles.header} ${path !== "/" ? styles.inner : ""}`} lang="fa-AF" dir="rtl">
+      <header ref={root} id="header" className={`${styles.header} ${path !== (english ? "/en" : "/") ? styles.inner : ""}`} lang={language} dir={english ? "ltr" : "rtl"}>
         <div className={styles.wrapper}>
           <svg className={styles.tab} viewBox="0 0 170 18" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d="M0 0h170c-10 0-18 2-23 9-4 6-9 9-19 9H42c-10 0-15-3-19-9-5-7-13-9-23-9"/>
@@ -170,35 +181,35 @@ export default function Header() {
               <div className={`${styles.side} ${styles.right}`}>
                 <button type="button" className={styles.mobileMenu} onClick={e => openMenu(e.currentTarget)} aria-expanded={menuOpen} aria-controls="site-offcanvas">
                   <span className={styles.mobileServicesIcon} aria-hidden="true"><ServicesIcon /></span>
-                  خدمات نواتیک
+                  {english ? "Novatech services" : "خدمات نواتیک"}
                 </button>
-                <nav className={styles.navContainer} aria-label="منوی اصلی">
+                <nav className={styles.navContainer} aria-label={english ? "Main navigation" : "منوی اصلی"}>
                   <ul className={styles.nav}>
                     <li className={styles.item}>
                       <details ref={servicesMenu} name="desktop-navigation" className={styles.dropdown}>
-                        <summary className={styles.link}>
-                          <span className={`${styles.icon} ${styles.iconServices}`}><ServicesIcon /></span>خدمات نواتیک
+                  <summary className={styles.link}>
+                          <span className={`${styles.icon} ${styles.iconServices}`}><ServicesIcon /></span>{english ? "Novatech services" : "خدمات نواتیک"}
                         </summary>
                         <ul className={styles.dropdownList}>
                           {services.map(item => (
-                            <li key={item.href}><IntentLink href={item.href} onClick={closeAll} aria-current={current(item.href)}>{item.label}</IntentLink></li>
+                            <li key={item.href}><IntentLink href={serviceHref(item.href)} onClick={closeAll} aria-current={current(serviceHref(item.href))}>{english ? item.en : item.label}</IntentLink></li>
                           ))}
                         </ul>
                       </details>
                     </li>
                     <li className={styles.item}>
-                      <IntentLink href="/portfolio" className={styles.link} aria-current={current("/portfolio")}>
-                        <span className={`${styles.icon} ${styles.iconStar}`}><StarIcon /></span>نمونه‌کارها
+                      <IntentLink href={english ? "/en/case-studies" : "/portfolio"} className={styles.link} aria-current={current(english ? "/en/case-studies" : "/portfolio")}>
+                        <span className={`${styles.icon} ${styles.iconStar}`}><StarIcon /></span>{english ? "Case studies" : "نمونه‌کارها"}
                       </IntentLink>
                     </li>
                     <li className={styles.item}>
                       <details ref={productsMenu} name="desktop-navigation" className={styles.dropdown}>
                         <summary className={styles.link}>
-                          <span className={`${styles.icon} ${styles.iconProducts}`}><ProductsIcon /></span>محصولات
+                          <span className={`${styles.icon} ${styles.iconProducts}`}><ProductsIcon /></span>{english ? "Products" : "محصولات"}
                         </summary>
                         <ul className={styles.dropdownList}>
                           {products.map(item => (
-                            <li key={item.href}><IntentLink href={item.href} onClick={closeAll} aria-current={current(item.href)}>{item.label}</IntentLink></li>
+                            <li key={item.href}><IntentLink href={english && item.href === "/oil-and-gas-software" ? "/en/oil-and-gas-erp-afghanistan" : item.href} onClick={closeAll} aria-current={current(item.href)}>{english ? item.en : item.label}</IntentLink></li>
                           ))}
                         </ul>
                       </details>
@@ -208,32 +219,32 @@ export default function Header() {
               </div>
 
               <div className={styles.logoCol}>
-                <IntentLink href="/" className={styles.logo} aria-label={`${companyInfo.brandName} — صفحه اصلی`}>
+                  <IntentLink href={homeHref} className={styles.logo} aria-label={english ? `${companyInfo.brandNameEn} — Home` : `${companyInfo.brandName} — صفحه اصلی`}>
                   <span className={styles.circle}>
                     <span className={styles.circleInside} />
                     <span className={styles.circleMark} aria-hidden="true" />
                   </span>
                   <span className={styles.logotype}>
-                    <Image src="/images/brand/novatech-wordmark-navy.webp" alt={`${companyInfo.brandName} — ${companyInfo.nameFa}`} width={640} height={241} loading="eager" sizes="120px" />
+                    <Image src="/images/brand/novatech-wordmark-navy.webp" alt={english ? companyInfo.nameEn : `${companyInfo.brandName} — ${companyInfo.nameFa}`} width={640} height={241} loading="eager" sizes="120px" />
                   </span>
                 </IntentLink>
               </div>
 
               <div className={`${styles.side} ${styles.left}`}>
-                <nav className={styles.navContainer} aria-label="منوی تکمیلی">
+                <nav className={styles.navContainer} aria-label={english ? "Additional navigation" : "منوی تکمیلی"}>
                   <ul className={styles.nav}>
                     <li className={styles.item}>
-                      <IntentLink href="/blog" className={`${styles.link} ${styles.leap}`} aria-current={current("/blog")}>
-                        <span className={`${styles.icon} ${styles.iconLeap}`}><LeapIcon /></span>مقالات
+                  <IntentLink href="/blog" className={`${styles.link} ${styles.leap}`} aria-current={current("/blog")}>
+                        <span className={`${styles.icon} ${styles.iconLeap}`}><LeapIcon /></span>{english ? "Articles" : "مقالات"}
                       </IntentLink>
                     </li>
-                    <li className={styles.item}><IntentLink href="/about" className={styles.link} aria-current={current("/about")}>درباره ما</IntentLink></li>
-                    <li className={styles.item}><IntentLink href="/contact" className={styles.link} aria-current={current("/contact")}>تماس با ما</IntentLink></li>
+                    <li className={styles.item}><IntentLink href={english ? "/en" : "/about"} className={styles.link} aria-current={current(english ? "/en" : "/about")}>{english ? "About" : "درباره ما"}</IntentLink></li>
+                    <li className={styles.item}><IntentLink href="/contact" className={styles.link} aria-current={current("/contact")}>{english ? "Contact (Dari)" : "تماس با ما"}</IntentLink></li>
                   </ul>
                 </nav>
                 <div className={styles.btns}>
                   <IntentLink href="/contact" className={styles.request}>
-                    <span>درخواست مشاوره</span>
+                    <span>{english ? "Discuss a project" : "درخواست مشاوره"}</span>
                     <NavBadge className={styles.requestBadge} />
                   </IntentLink>
                 </div>
@@ -256,40 +267,40 @@ export default function Header() {
         className={`${styles.offcanvas} ${menuOpen ? styles.offcanvasActive : ""}`}
         role="dialog"
         aria-modal="true"
-        aria-label="منوی سایت"
-        lang="fa-AF"
-        dir="rtl"
+        aria-label={english ? "Site navigation" : "منوی سایت"}
+        lang={language}
+        dir={english ? "ltr" : "rtl"}
         inert={!menuOpen}
       >
         <div className={styles.offcanvasHeader}>
-          <IntentLink href="/" onClick={closeMenu} className={styles.offcanvasLogo} aria-label="صفحه اصلی نواتیک">
+          <IntentLink href={homeHref} onClick={closeMenu} className={styles.offcanvasLogo} aria-label={english ? "Novatech home" : "صفحه اصلی نواتیک"}>
             <Image src="/images/brand/novatech-wordmark-navy.webp" alt="" width={640} height={241} sizes="150px" />
           </IntentLink>
-          <button type="button" className={styles.offcanvasClose} onClick={closeMenu} aria-label="بستن منو">
+          <button type="button" className={styles.offcanvasClose} onClick={closeMenu} aria-label={english ? "Close menu" : "بستن منو"}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
         </div>
         <div className={styles.offcanvasBody}>
-          <nav aria-label="راهنمای سایت" className={styles.offcanvasNav}>
+          <nav aria-label={english ? "Site navigation" : "راهنمای سایت"} className={styles.offcanvasNav}>
             <ul className={styles.flatMenu}>
-              <li><IntentLink href="/" onClick={closeMenu} aria-current={current("/")}>صفحه اصلی</IntentLink></li>
+              <li><IntentLink href={homeHref} onClick={closeMenu} aria-current={current(homeHref)}>{homeLabel}</IntentLink></li>
               {flatLinks.map(item => (
-                <li key={item.href}><IntentLink href={item.href} onClick={closeMenu} aria-current={current(item.href)}>{item.label}</IntentLink></li>
+                <li key={item.href}><IntentLink href={item.hrefEn ?? item.href} onClick={closeMenu} aria-current={current(item.hrefEn ?? item.href)}>{english ? item.en : item.label}</IntentLink></li>
               ))}
             </ul>
-            {[{ title: "محصولات نواتیک", items: products }, { title: "خدمات نواتیک", items: services }].map(group => (
+            {[{ title: english ? "Novatech products" : "محصولات نواتیک", items: products }, { title: english ? "Novatech services" : "خدمات نواتیک", items: services }].map(group => (
               <details key={group.title} className={styles.menuGroup} open={group.items.some(item => path === item.href) || undefined}>
                 <summary>{group.title}<span aria-hidden="true" /></summary>
                 <ul className={styles.levelMenu}>
                   {group.items.map(item => (
-                    <li key={item.href}><IntentLink href={item.href} onClick={closeMenu} aria-current={current(item.href)}>{item.label}</IntentLink></li>
+                    <li key={item.href}><IntentLink href={group.title.includes("products") && item.href === "/oil-and-gas-software" ? "/en/oil-and-gas-erp-afghanistan" : serviceHref(item.href)} onClick={closeMenu} aria-current={current(serviceHref(item.href))}>{english ? item.en : item.label}</IntentLink></li>
                   ))}
                 </ul>
               </details>
             ))}
           </nav>
           <div className={styles.offcanvasBtns}>
-            <IntentLink href="/contact" onClick={closeMenu} className={styles.offcanvasRequest}>درخواست مشاوره</IntentLink>
+            <IntentLink href="/contact" onClick={closeMenu} className={styles.offcanvasRequest}>{english ? "Discuss a project" : "درخواست مشاوره"}</IntentLink>
             <a href={`tel:${companyInfo.primaryPhoneHref}`} className={styles.offcanvasPhone} dir="ltr">{companyInfo.primaryPhoneLabel}</a>
           </div>
         </div>

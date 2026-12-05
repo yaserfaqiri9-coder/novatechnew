@@ -39,6 +39,12 @@ type Route = {
 const staticRoutes: Route[] = [
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/", priority: 1, changeFrequency: "weekly" },
+  { path: "/en", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/en/software-development-afghanistan", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/en/custom-database-development-afghanistan", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/en/erp-accounting-software-afghanistan", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/en/website-design-afghanistan", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/en/case-studies", priority: 0.7, changeFrequency: "monthly" },
   { path: "/herat", priority: 0.9, changeFrequency: "monthly" },
   { path: "/portfolio", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about", priority: 0.6, changeFrequency: "yearly" },

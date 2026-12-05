@@ -24,6 +24,25 @@ export const companyIdentity: CompanyIdentity = {
   nameEn: "Novatech Technology Solutions",
 };
 
+/**
+ * Company milestones, kept separate so the first activity is not mistaken for
+ * the start of client projects, the team, or the current products.
+ * Product launch years are intentionally omitted: the published project
+ * records do not establish a verified year for either product's first release.
+ */
+export const companyHistory = {
+  activityStarted: "۱۳۹۵",
+  commercialProjectsStarted: "۱۴۰۱",
+  productTeamFormed: "۱۴۰۲",
+  operationalSystemsExpanded: "۱۴۰۴",
+} as const;
+
+/** Owner-confirmed delivery figure; this counts delivered systems/websites, not customers. */
+export const companyMetrics = {
+  deliveredSystemsAndWebsites: "۱۰۰",
+  confirmedAt: "مهر ۱۴۰۵",
+} as const;
+
 /** Full business name for a page language: English on `en` pages, Dari elsewhere. */
 export function companyNameFor(language: string) {
   return language.startsWith("en") ? companyIdentity.nameEn : companyIdentity.nameFa;
@@ -51,7 +70,14 @@ export const companyInfo = {
    * or directory URL here only after the owner confirms it is the company's own
    * account (see docs/phase3-seo-geo-report.md, owner checklist).
    */
-  sameAs: ["https://www.instagram.com/novatech_company"] as string[],
+  // Verified listings with the same company name and official-site link.
+  // Google Maps remains in `hasMap`; inaccessible/unverified social profiles
+  // are not promoted to identity links here.
+  sameAs: [
+    "https://www.instagram.com/novatech_company",
+    "https://techbehemoths.com/company/novatech-technology-solutions",
+    "https://hamkaar.com/en/company/novatech-technology-solutions",
+  ] as string[],
   whatsappLabel: "0702008454",
   whatsappUrl: "https://wa.me/93702008454",
   address: "مجتمع تجارتی الماس شرق، طبقه ششم، هرات، افغانستان",

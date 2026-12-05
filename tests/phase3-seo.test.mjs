@@ -18,7 +18,7 @@ test("organization identity is consistent and claims nothing unverified", () => 
   // Not formally registered yet: no legal name may be claimed anywhere.
   for (const source of [seo, site]) assert.doesNotMatch(source.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ""), /legalName/);
   assert.match(seo, /name: companyInfo\.nameFa,/);
-  assert.match(site, /sameAs: \["https:\/\/www\.instagram\.com\/novatech_company"\]/);
+  assert.match(site, /sameAs: \[[\s\S]*?https:\/\/www\.instagram\.com\/novatech_company[\s\S]*?https:\/\/techbehemoths\.com\/company\/novatech-technology-solutions[\s\S]*?https:\/\/hamkaar\.com\/en\/company\/novatech-technology-solutions[\s\S]*?\]/);
   assert.match(seo, /sameAs: companyInfo\.sameAs/);
   assert.match(site, /address: "مجتمع تجارتی الماس شرق، طبقه ششم، هرات، افغانستان"/);
   assert.match(site, /googleMapsUrl: "https:\/\/maps\.google\.com\/maps\?cid=10026389927917793889"/);
@@ -27,6 +27,37 @@ test("organization identity is consistent and claims nothing unverified", () => 
   for (const unverified of ["foundingDate", "aggregateRating", "\"review\"", "award", "numberOfEmployees"]) {
     assert.doesNotMatch(seo.replace(/\/\*[\s\S]*?\*\//g, ""), new RegExp(`${unverified}\\s*:`), `${unverified} must not be published`);
   }
+});
+
+test("company milestones have one source and distinguish activity from commercial work and products", () => {
+  const site = read("lib/site-content.ts");
+  const home = read("components/HomeAbout.tsx");
+  const about = read("app/(fa)/about/page.tsx");
+  const llms = read("app/llms.txt/route.ts");
+  for (const field of ["activityStarted", "commercialProjectsStarted", "productTeamFormed", "operationalSystemsExpanded"]) {
+    assert.match(site, new RegExp(`${field}:`));
+    assert.match(about, new RegExp(`companyHistory\\.${field}`));
+  }
+  assert.match(about, /تاریخ عرضهٔ نخست ناظر و مشعل در منابع پروژه ثبت نشده است/);
+  assert.match(home, /companyHistory\.activityStarted[\s\S]*companyHistory\.commercialProjectsStarted[\s\S]*companyHistory\.productTeamFormed/);
+  assert.match(home, /products Nazer|محصولات ناظر/);
+  assert.match(llms, /No product launch year is stated here/);
+  assert.match(site, /deliveredSystemsAndWebsites: "۱۰۰"/);
+  assert.match(llms, /companyMetrics\.deliveredSystemsAndWebsites/);
+});
+
+test("llms.txt includes real launches and appreciation evidence with canonical project links", () => {
+  const llms = read("app/llms.txt/route.ts");
+  assert.match(llms, /successfulLaunches\.map/);
+  assert.match(llms, /clientAppreciations\.map/);
+  assert.match(llms, /appreciationUrl\(document\)/);
+  assert.match(llms, /not independent customer verification/);
+});
+
+test("team spelling correction is consistent in the member name and image alt", () => {
+  const team = read("lib/team.ts");
+  assert.match(team, /name: "احمد فوزیل امیری"[\s\S]*?alt: "احمد فوزیل امیری، مشاور امنیت و شبکه نواتیک"/);
+  assert.doesNotMatch(team, /احمد فضیل امیری/);
 });
 
 test("brand name is spelled one way in published copy", () => {
@@ -131,12 +162,15 @@ test("footer product-path list matches the software product pages", () => {
 
 test("about-page counters are confirmed by the owner, not derived from the portfolio board", () => {
   const about = read("app/(fa)/about/page.tsx");
+  const site = read("lib/site-content.ts");
   // The portfolio board shows 13 published case studies; the company has
   // delivered ~100 projects in total. The owner confirmed the real number
   // (Mehr 1405), so the counter is an owner-confirmed constant, deliberately
   // decoupled from the published portfolio length.
   assert.match(about, /Owner-confirmed total of delivered systems and websites/);
-  assert.match(about, /const DELIVERED_PROJECTS = "۱۰۰"/);
+  assert.match(site, /deliveredSystemsAndWebsites: "۱۰۰"/);
+  assert.match(site, /confirmedAt: "مهر ۱۴۰۵"/);
+  assert.match(about, /const DELIVERED_PROJECTS = companyMetrics\.deliveredSystemsAndWebsites/);
   assert.match(about, /بیش از \$\{DELIVERED_PROJECTS\}/);
   assert.doesNotMatch(about, /value: "۹"/);
 });

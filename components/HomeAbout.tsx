@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { companyInfo } from "@/lib/site-content";
+import { companyHistory, companyInfo } from "@/lib/site-content";
 import styles from "./HomeAbout.module.css";
 
 /**
@@ -23,9 +23,9 @@ export default function HomeAbout() {
         </h2>
         <div className={styles.copy}>
           <p className={styles.text}>
-            {companyInfo.brandName} یک شرکت نرم‌افزاری در هرات است. از سال ۱۳۹۵ برای شرکت‌ها و
-            سازمان‌های افغانستان نرم‌افزار حسابداری (ناظر)، ERP نفت و گاز (مشعل)، سیستم‌های
-            مدیریتی و وب‌سایت می‌سازد.
+            {companyInfo.brandName}، {companyInfo.nameFa}، در هرات فعالیت می‌کند. فعالیت اولیه در سال {companyHistory.activityStarted}
+            آغاز شد؛ پروژه‌های تجارتی اختصاصی از {companyHistory.commercialProjectsStarted} شروع شدند و تیم محصول در {companyHistory.productTeamFormed} شکل گرفت.
+            امروز نواتیک نرم‌افزار اختصاصی، سیستم‌های تجارتی و ویب‌سایت می‌سازد و محصولات ناظر و مشعل را نیز عرضه می‌کند.
           </p>
           <Link href="/about" className={styles.action}>
             درباره نواتیک

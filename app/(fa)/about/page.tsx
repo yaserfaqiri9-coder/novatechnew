@@ -10,11 +10,11 @@ import HeroSlider, { type HeroSlide } from "./HeroSlider";
 import { buildMetadata } from "@/lib/metadata";
 import { ORGANIZATION_ID, breadcrumbSchema, faqSchema, graph, webPageSchema } from "@/lib/seo";
 import { services, type ServiceKey } from "@/lib/services";
-import { companyInfo } from "@/lib/site-content";
+import { companyHistory, companyInfo, companyMetrics } from "@/lib/site-content";
 import { teamMembers } from "@/lib/team";
 
 /** Owner-confirmed total of delivered systems and websites; shown as "more than". */
-const DELIVERED_PROJECTS = "۱۰۰";
+const DELIVERED_PROJECTS = companyMetrics.deliveredSystemsAndWebsites;
 
 const breadcrumbs = [
   { name: "صفحه اصلی", path: "/" },
@@ -41,7 +41,7 @@ const faq = [
   {
     question: "نواتیک از چه زمانی فعالیت می کند؟",
     answer:
-      "فعالیت نواتیک در سال ۱۳۹۵ با تحلیل فرایندهای مالی و ساخت ابزارهای ثبت اطلاعات شروع شد. از سال ۱۴۰۱ پروژه های دیتابیس اختصاصی و نرم افزار حسابداری برای مشتریان آغاز شد و در ادامه، سیستم های عملیاتی و محصولات ناظر و مشعل به آن اضافه شدند.",
+      `فعالیت اولیه نواتیک در سال ${companyHistory.activityStarted} با تحلیل فرایندهای مالی و ساخت ابزارهای ثبت اطلاعات آغاز شد. پروژه‌های تجارتی دیتابیس اختصاصی و نرم‌افزار حسابداری از ${companyHistory.commercialProjectsStarted} شروع شدند. تیم محصول در ${companyHistory.productTeamFormed} شکل گرفت و گسترش راهکارهای عملیاتی در ${companyHistory.operationalSystemsExpanded} ادامه یافت. تاریخ عرضهٔ نخست ناظر و مشعل در منابع پروژه ثبت نشده است.`,
   },
   {
     question: "ناظر و مشعل محصول خود نواتیک هستند؟",
@@ -80,31 +80,31 @@ const stats = [
     // Founded in 1395. "بیش از ۹" stays true for any month of 1395 and any
     // date after Mehr 1405; a bare "۹" or "۱۰" would be wrong for part of it.
     value: "بیش از ۹",
-    label: "سال تجربه کاری؛ آغاز فعالیت ۱۳۹۵",
+    label: `سال تجربه کاری؛ آغاز فعالیت ${companyHistory.activityStarted}`,
   },
 ];
 
 const timelineItems = [
   {
-    year: "۱۳۹۵",
+    year: companyHistory.activityStarted,
     title: "آغاز فعالیت نواتیک",
     description:
       "همه چیز از تحلیل فرایندهای مالی و ساخت ابزارهای ساده برای ثبت دقیق اطلاعات کسب و کارها شروع شد.",
   },
   {
-    year: "۱۴۰۱",
+    year: companyHistory.commercialProjectsStarted,
     title: "ورود به پروژه های حرفه ای",
     description:
       "در این مرحله طراحی دیتابیس های اختصاصی و توسعه اولین نسخه های نرم افزار حسابداری برای مشتریان واقعی آغاز شد.",
   },
   {
-    year: "۱۴۰۲",
+    year: companyHistory.productTeamFormed,
     title: "تشکیل تیم محصول",
     description:
       "تیم فنی، تحلیل کسب و کار و پشتیبانی کنار هم قرار گرفتند تا راهکارهایی یکپارچه برای حسابداری، گزارش گیری و اتوماسیون ساخته شود.",
   },
   {
-    year: "۱۴۰۴",
+    year: companyHistory.operationalSystemsExpanded,
     title: "توسعه راهکارهای سازمانی",
     description:
       "سبد کاری به سیستم های عملیاتی گسترده تر شد: لجستیک، فروش رستورانت، شرکت سیاحتی و حضور و غیاب، در کنار حسابداری و طراحی سایت.",
@@ -184,7 +184,7 @@ export default function Page() {
               its city and both products, so search and AI answers can quote it
               as is; the chips list what the team does end to end. */}
           <header className={about.heroHead}>
-            <p className={about.heroEyebrow}>هرات · از ۱۳۹۵</p>
+            <p className={about.heroEyebrow}>هرات · از {companyHistory.activityStarted}</p>
             <h1 className={about.heroTitle}>
               درباره <span>{companyInfo.brandName}</span>
             </h1>
@@ -223,7 +223,7 @@ export default function Page() {
               aria-label="اعضای تیم نواتیک در حال کار پشت سیستم ها در دفتر هرات"
             />
             <span className={about.storyBadge}>
-              <b>۱۳۹۵</b>
+              <b>{companyHistory.activityStarted}</b>
               آغاز فعالیت در هرات
             </span>
           </figure>

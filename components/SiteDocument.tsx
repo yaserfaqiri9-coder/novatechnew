@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import "@/app/legacy-base.css";
 import "@/app/globals.css";
 import MashalContext from "@/components/MashalContext";
@@ -75,47 +76,34 @@ export default function SiteDocument({
   children: React.ReactNode;
   language?: SiteLanguage;
 }>) {
+  preload("/fonts/IRANYekanXFaNum-Regular.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
+  preload("/fonts/IRANYekanXFaNum-ExtraBlack.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
   return (
     <html lang={language} dir={language === "en-AF" ? "ltr" : "rtl"} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        {/* Turns deferred rendering (`.defer-render`, see globals.css) off before
-            any jump to a #fragment: on a deep link it runs before the first
-            layout, and on a click it runs in the capture phase, before the
-            browser or the router scrolls. Everything else keeps the saving. */}
-        <script dangerouslySetInnerHTML={{ __html: CV_FRAGMENT_GUARD }} />
-        {/* The two faces that paint above the fold on every page. They are
-            referenced from a stylesheet, so without these hints the browser
-            only discovers them after CSS parsing, which is what makes the
-            fallback-to-brand-font swap visible. */}
-        <link
-          rel="preload"
-          href="/fonts/IRANYekanXFaNum-Regular.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/IRANYekanXFaNum-ExtraBlack.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-      </head>
       <body style={{ direction: language === "en-AF" ? "ltr" : "rtl" }} className={`font-sans antialiased text-text-dark bg-white flex flex-col min-h-screen`}>
+        {/* Turns deferred rendering off before a deep link or same-page jump. */}
+        <script id="cv-fragment-guard" dangerouslySetInnerHTML={{ __html: CV_FRAGMENT_GUARD }} />
         <a href="#main-content" className="skip-to-content">
           {language === "en-AF" ? "Skip to main content" : language === "ps-AF" ? "اصلي منځپانګې ته لاړ شئ" : "رفتن به محتوای اصلی"}
         </a>
         {/* Header sets its own lang/dir so the sticky header is not trapped in a wrapper. */}
         <div id="page-top" tabIndex={-1} aria-label="بالای صفحه" />
-        <Header />
+      <Header language={language} />
         <SiteBreadcrumbBar language={language} detailLabels={detailBreadcrumbLabels()} />
         <main id="main-content" className="flex-grow">
           <MashalContext>{children}</MashalContext>
         </main>
         {/* This wrapper includes the footer's large top margin, leaving its
             protruding wave and medallion inside the deferred render box. */}
-        <div lang="fa-AF" dir="rtl" className="defer-render"><Footer /></div>
+        <div lang={language} dir={language === "en-AF" ? "ltr" : "rtl"} className="defer-render"><Footer language={language} /></div>
         {/* Organization and WebSite are site-wide identity; pages add their own
             WebPage, BreadcrumbList and Service nodes that reference them by @id. */}
         <JsonLd data={graph(organizationSchema, websiteSchema)} />

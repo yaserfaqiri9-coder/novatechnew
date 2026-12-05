@@ -1,6 +1,7 @@
 @font-face{font-family:NovatechFooterBakh;src:url('/images/contact-reference/YekanBakh-VF.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:NovatechFooterIcons;src:url('/images/footer/footer-icons.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 .root{--fu:min(2.1vw,7px);--footer-ink:var(--brand-band);--footer-muted:#edecf5;--footer-accent:var(--brand-band-deep);position:relative;isolation:isolate;overflow-anchor:none;margin-top:45vw;overflow-x:clip;border-bottom:calc(var(--fu)*8) solid #fff;background:transparent;color:#fff;direction:rtl;font-family:NovatechFooterBakh,sans-serif;font-size:calc(var(--fu)*1.9);font-weight:400;line-height:2}
+.root:lang(en-AF){direction:ltr}
 .root,.root *{box-sizing:border-box}
 .root p,.root h3{margin:0;font-weight:400}
 .root a{color:inherit;text-decoration:none;transition:color .5s cubic-bezier(.5,1,1,1)}
