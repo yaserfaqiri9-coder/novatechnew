@@ -344,6 +344,10 @@
   display: block;
 }
 
+.screenshotScreen { aspect-ratio: 3 / 4; overflow: auto; }
+.screenshotScreen img { width: 100%; height: auto; flex: none; }
+.screenshotScreen:focus-visible { outline: 2px solid #0c7668; outline-offset: -3px; }
+
 .gloss {
   position: absolute;
   inset: 7px;

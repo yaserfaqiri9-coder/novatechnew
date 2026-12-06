@@ -1,0 +1,90 @@
+[
+  {
+    "name": "desktop",
+    "viewport": 1440,
+    "document": 1440,
+    "readable": [
+      {
+        "tag": "H2",
+        "font": "37.44px",
+        "fits": true
+      },
+      {
+        "tag": "P",
+        "font": "17.6px",
+        "fits": true
+      },
+      {
+        "tag": "A",
+        "font": "15.2px",
+        "fits": true
+      }
+    ]
+  },
+  {
+    "name": "tablet",
+    "viewport": 768,
+    "document": 768,
+    "readable": [
+      {
+        "tag": "H2",
+        "font": "26.4px",
+        "fits": true
+      },
+      {
+        "tag": "P",
+        "font": "16.672px",
+        "fits": true
+      },
+      {
+        "tag": "A",
+        "font": "15.2px",
+        "fits": true
+      }
+    ]
+  },
+  {
+    "name": "mobile",
+    "viewport": 390,
+    "document": 390,
+    "readable": [
+      {
+        "tag": "H2",
+        "font": "26.4px",
+        "fits": true
+      },
+      {
+        "tag": "P",
+        "font": "16px",
+        "fits": true
+      },
+      {
+        "tag": "A",
+        "font": "15.2px",
+        "fits": true
+      }
+    ]
+  },
+  {
+    "name": "mobile-small",
+    "viewport": 320,
+    "document": 320,
+    "readable": [
+      {
+        "tag": "H2",
+        "font": "26.4px",
+        "fits": true
+      },
+      {
+        "tag": "P",
+        "font": "16px",
+        "fits": true
+      },
+      {
+        "tag": "A",
+        "font": "15.2px",
+        "fits": true
+      }
+    ]
+  }
+]

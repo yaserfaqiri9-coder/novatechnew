@@ -1,0 +1,86 @@
+[
+  {
+    "width": 1440,
+    "route": "/portfolio/restaurant-pos",
+    "imagesLoaded": true,
+    "galleryScroll": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "route": "/portfolio/tailoring-management-system",
+    "imagesLoaded": true,
+    "galleryScroll": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "route": "/portfolio/alshefa-eye-hospital",
+    "imagesLoaded": true,
+    "galleryScroll": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "route": "/portfolio/zaitoon-zamarrod",
+    "imagesLoaded": true,
+    "galleryScroll": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "route": "/portfolio/restaurant-pos",
+    "imagesLoaded": true,
+    "galleryScroll": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "route": "/portfolio/tailoring-management-system",
+    "imagesLoaded": true,
+    "galleryScroll": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "route": "/portfolio/alshefa-eye-hospital",
+    "imagesLoaded": true,
+    "galleryScroll": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "route": "/portfolio/zaitoon-zamarrod",
+    "imagesLoaded": true,
+    "galleryScroll": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "route": "/",
+    "oldProductPostersRemoved": true
+  },
+  {
+    "route": "/portfolio",
+    "oldProductPostersRemoved": true
+  },
+  {
+    "route": "/software-solutions",
+    "oldProductPostersRemoved": true
+  },
+  {
+    "route": "/database-solutions",
+    "oldProductPostersRemoved": true
+  },
+  {
+    "route": "/business-systems",
+    "oldProductPostersRemoved": true
+  }
+]

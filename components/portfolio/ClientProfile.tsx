@@ -11,6 +11,7 @@ import AppreciationEvidence from "@/components/appreciations/AppreciationEvidenc
 import JsonLd from "@/components/JsonLd";
 import { appreciationImageSchema } from "@/lib/appreciation-schema";
 import { graph } from "@/lib/seo";
+import ProductScreenshots from "@/components/product/ProductScreenshots";
 
 export default function ClientProfile({ profile }: { profile: Profile }) {
   const launch = successfulLaunches.find((item) => item.slug === profile.slug);
@@ -38,6 +39,7 @@ export default function ClientProfile({ profile }: { profile: Profile }) {
             <Link className={styles.action} href="/contact">گفت‌وگو درباره پروژه شما <span aria-hidden="true">←</span></Link>
           </div>
         </section>
+        <ProductScreenshots slug={profile.slug} />
         {([
           ["چالش‌های ثبت‌شده پیش از پروژه", profile.problem],
           ["راهکار اجراشده", profile.solution],

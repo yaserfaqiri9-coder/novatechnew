@@ -1,0 +1,10 @@
+.section { width: min(1120px, calc(100% - 32px)); margin: 40px auto; direction: rtl; color: #16332e; }
+.section h2 { font-family: IranYekanHeavy, sans-serif; font-weight: 400; font-size: 24px; margin: 0 0 20px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.grid figure { min-width: 0; margin: 0; border: 1px solid #e3efeb; border-radius: 16px; overflow: hidden; background: #fff; }
+.viewport { max-height: 560px; overflow: auto; overscroll-behavior: auto; direction: ltr; }
+.viewport img { width: 100%; height: auto; display: block; }
+.grid figcaption { padding: 14px; font-size: 14px; line-height: 1.8; }
+.grid a { color: #0c7668; }
+.viewport:focus-visible { outline: 2px solid #0c7668; outline-offset: -3px; }
+@media (max-width: 700px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } .viewport { max-height: 65svh; } }

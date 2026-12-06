@@ -39,8 +39,10 @@ test("company milestones have one source and distinguish activity from commercia
     assert.match(about, new RegExp(`companyHistory\\.${field}`));
   }
   assert.match(about, /تاریخ عرضهٔ نخست ناظر و مشعل در منابع پروژه ثبت نشده است/);
-  assert.match(home, /companyHistory\.activityStarted[\s\S]*companyHistory\.commercialProjectsStarted[\s\S]*companyHistory\.productTeamFormed/);
-  assert.match(home, /products Nazer|محصولات ناظر/);
+  // The compact home introduction links to the full history on /about.
+  assert.match(home, /طراحی نرم‌افزار و دیتابیس/);
+  assert.match(home, /اختصاصی در هرات/);
+  assert.match(home, /href="\/about"/);
   assert.match(llms, /No product launch year is stated here/);
   assert.match(site, /deliveredSystemsAndWebsites: "۱۰۰"/);
   assert.match(llms, /companyMetrics\.deliveredSystemsAndWebsites/);

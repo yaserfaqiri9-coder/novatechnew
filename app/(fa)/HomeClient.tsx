@@ -36,7 +36,10 @@ export default function HomeClient() {
       <HomeAbout />
       <MotionShowcase />
       <HomeServicesScroll />
-      <HomePortfolioShowcase />
+      <HomePortfolioShowcase
+        kind="website"
+        description="بخشی از وب‌سایت‌هایی که برای کسب‌وکارهای مختلف طراحی و اجرا کرده‌ایم."
+      />
       <HomeLaunches />
       <HomeAppreciations />
       <div className={`${webDesignStyles.page} defer-render`}>

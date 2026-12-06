@@ -362,11 +362,11 @@ export default function MotionShowcase({ posters, waveTop, waveBottom }: { poste
         <header className={styles.heading}>
           <p className={styles.eyebrow}>
             <span className={styles.eyebrowMark} aria-hidden="true" />
-            نواتیک / خدمات منتخب
+            نواتیک / راه‌اندازی‌های موفق
           </p>
           <h2 id="motion-showcase-title" className={styles.title}>
-            <span className="heavy">آنچه</span>{" "}
-            <span className="light">ساخته‌ایم</span>
+            <span className="heavy">پروژه‌های موفق</span>{" "}
+            <span className="light">نواتیک</span>
           </h2>
         </header>
 
@@ -398,8 +398,7 @@ export default function MotionShowcase({ posters, waveTop, waveBottom }: { poste
         </div>
 
         <p className={styles.caption}>
-          ده نرم افزار نواتیک، از نفت و گاز و حسابداری تا کارگو و گدام و
-          سوپرمارکت، رستورانت، پمپ استیشن و حضور و غیاب.
+          نمونه‌ای از سیستم‌هایی که برای مشتریان نواتیک طراحی و راه‌اندازی کرده‌ایم.
         </p>
       </div>
       {waveBottom}

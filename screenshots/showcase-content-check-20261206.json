@@ -1,0 +1,206 @@
+[
+  {
+    "viewport": "desktop",
+    "cards": [
+      {
+        "title": "گروپ صدیقی",
+        "kicker": "مشعل، ERP نفت و گاز",
+        "href": "/portfolio/oil-and-gas-management-system",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Fsaddiqi-mashal-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "14.4px"
+      },
+      {
+        "title": "شفاخانهٔ چشم الشفا",
+        "kicker": "سیستم مدیریت شفاخانه",
+        "href": "/portfolio/alshefa-eye-hospital",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Falshefa-eye-hospital-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "14.4px"
+      },
+      {
+        "title": "بلال یوسف نظری",
+        "kicker": "سیستم مدیریت تولید و گدام",
+        "href": "/portfolio/belal-yousof-nazari",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Fbelal-yousof-nazari-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "14.4px"
+      },
+      {
+        "title": "وصال تراول",
+        "kicker": "سیستم مدیریت شرکت سیاحتی",
+        "href": "/portfolio/wesal-travel",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Fwesal-travel-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "14.4px"
+      }
+    ],
+    "autoplay": true,
+    "drag": true,
+    "pageScroll": true
+  },
+  {
+    "viewport": "mobile",
+    "cards": [
+      {
+        "title": "گروپ صدیقی",
+        "kicker": "مشعل، ERP نفت و گاز",
+        "href": "/portfolio/oil-and-gas-management-system",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Fsaddiqi-mashal-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "12.48px"
+      },
+      {
+        "title": "شفاخانهٔ چشم الشفا",
+        "kicker": "سیستم مدیریت شفاخانه",
+        "href": "/portfolio/alshefa-eye-hospital",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Falshefa-eye-hospital-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "12.48px"
+      },
+      {
+        "title": "بلال یوسف نظری",
+        "kicker": "سیستم مدیریت تولید و گدام",
+        "href": "/portfolio/belal-yousof-nazari",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Fbelal-yousof-nazari-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "12.48px"
+      },
+      {
+        "title": "وصال تراول",
+        "kicker": "سیستم مدیریت شرکت سیاحتی",
+        "href": "/portfolio/wesal-travel",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Fwesal-travel-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "12.48px"
+      }
+    ],
+    "autoplay": true,
+    "drag": true,
+    "pageScroll": true
+  },
+  {
+    "viewport": "mobile-small",
+    "cards": [
+      {
+        "title": "گروپ صدیقی",
+        "kicker": "مشعل، ERP نفت و گاز",
+        "href": "/portfolio/oil-and-gas-management-system",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Fsaddiqi-mashal-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "12.48px"
+      },
+      {
+        "title": "شفاخانهٔ چشم الشفا",
+        "kicker": "سیستم مدیریت شفاخانه",
+        "href": "/portfolio/alshefa-eye-hospital",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Falshefa-eye-hospital-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "12.48px"
+      },
+      {
+        "title": "بلال یوسف نظری",
+        "kicker": "سیستم مدیریت تولید و گدام",
+        "href": "/portfolio/belal-yousof-nazari",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Fbelal-yousof-nazari-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "12.48px"
+      },
+      {
+        "title": "وصال تراول",
+        "kicker": "سیستم مدیریت شرکت سیاحتی",
+        "href": "/portfolio/wesal-travel",
+        "src": "/_next/image?url=%2Fimages%2Flaunches%2Fwesal-travel-launch.webp&w=1920&q=75",
+        "titleFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "kickerFit": {
+          "lines": 1,
+          "fits": true
+        },
+        "font": "12.48px"
+      }
+    ],
+    "autoplay": true,
+    "drag": true,
+    "pageScroll": true
+  }
+]

@@ -10,6 +10,8 @@ import { productHeroes } from "@/lib/product-heroes";
 import type { ProductPageContent } from "@/lib/software-products";
 import { teamMembers } from "@/lib/team";
 import styles from "./SoftwareProductPage.module.css";
+import { productScreenshots } from "@/lib/product-screenshots";
+import ProductScreenshots from "./ProductScreenshots";
 
 type Related = { href: string; title: string; text: string; avatar?: string };
 
@@ -32,6 +34,7 @@ export default function SoftwareProductPage({ product, related, formSource, chil
   preload("/fonts/IRANYekanXFaNum-Bold.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   const poster = { ...product.image, src: showcasePoster[product.slug] ?? product.image.src };
   const hero = productHeroes[product.slug];
+  const screenshot = productScreenshots[product.slug]?.[0];
   const steps = product.workflow?.slice(0, 3) ?? [];
   const highlights = product.highlights.slice(0, 4);
 
@@ -102,7 +105,11 @@ export default function SoftwareProductPage({ product, related, formSource, chil
             )}
             <div className={styles.devWrap}>
               <div className={styles.tablet}>
-                {hero ? (
+                {screenshot ? (
+                  <div className={`${styles.screen} ${styles.screenshotScreen}`} tabIndex={0} role="region" aria-label={screenshot.alt}>
+                    <Image {...screenshot} sizes="(min-width: 1100px) 344px, 80vw" preload unoptimized />
+                  </div>
+                ) : hero ? (
                   <ProductScreen screen={hero.screen} />
                 ) : (
                   <div className={styles.screen}>
@@ -120,10 +127,12 @@ export default function SoftwareProductPage({ product, related, formSource, chil
                 <span className={styles.gloss} aria-hidden="true" />
               </div>
             </div>
-            {hero && <p className={styles.artNote}>نمای نمونهٔ رابط؛ اعداد نمایشی است.</p>}
+            {hero && <p className={styles.artNote}>{screenshot ? "تصویر محیط سیستم" : "نمای نمونهٔ رابط؛ اعداد نمایشی است."}</p>}
           </div>
         </div>
       </section>
+
+      <ProductScreenshots slug={product.slug} />
 
       {/* ---- Operating steps ----------------------------------------------- */}
       {steps.length > 0 && (

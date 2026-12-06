@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/ServiceFaq";
+import { productScreenshots } from "./product-screenshots";
 
 /**
  * Product-page content for the software systems Novatech has built. Every page
@@ -93,7 +94,7 @@ export const softwareProducts: ProductPageContent[] = [
     lead: "ثبت سفارش با رابط لمسی، رسیدن مستقیم سفارش به آشپزخانه و راپور فروش هر شیفت.",
     seoTitle: "نرم‌افزار رستورانت و POS در افغانستان | نواتیک",
     seoDescription: "نرم‌افزار مدیریت رستورانت نواتیک: ثبت سفارش لمسی، ارتباط سالن با آشپزخانه، کنترل مواد اولیه و راپور فروش شیفتی. درخواست دموی رایگان.",
-    image: { src: "/images/erp/novatech-restaurant-pos-poster.webp", width: 1122, height: 1402, alt: "معرفی نرم‌افزار رستورانت نواتیک برای مدیریت سفارش، فروش و حسابات" },
+    image: productScreenshots["restaurant-pos"][0],
     highlights: [
       { title: "ثبت سریع سفارش", text: "رابط لمسی برای سالن؛ سفارش بدون کاغذ و بدون معطلی ثبت می‌شود.", icon: "order" },
       { title: "سالن به آشپزخانه", text: "سفارش ثبت‌شده مستقیم به آشپزخانه می‌رسد و در مسیر گم نمی‌شود.", icon: "kitchen" },
@@ -703,7 +704,7 @@ export const softwareProducts: ProductPageContent[] = [
     lead: "سفارش و اندازهٔ مشتری، مراحل دوخت، تاریخ تحویل و حساب بیعانه و باقی‌مانده.",
     seoTitle: "نرم‌افزار کارگاه خیاطی در افغانستان | نواتیک",
     seoDescription: "نرم‌افزار خیاطی نواتیک: ثبت سفارش و اندازه مشتری، پیگیری مراحل دوخت، تاریخ تحویل، مزد خیاط و حساب بیعانه و باقی‌مانده مشتری.",
-    image: { src: "/images/erp/novatech-tailoring-poster.webp", width: 1122, height: 1402, alt: "معرفی نرم‌افزار مدیریت کارگاه‌های خیاطی نواتیک" },
+    image: productScreenshots["tailoring-management-system"][0],
     highlights: [
       { title: "اندازه مشتری", text: "اندازه‌ها در پرونده مشتری می‌ماند و برای سفارش بعدی دوباره گرفته نمی‌شود.", icon: "ruler" },
       { title: "مراحل دوخت", text: "وضعیت هر سفارش در هر مرحله از یک صفحه خوانده می‌شود.", icon: "scissors" },

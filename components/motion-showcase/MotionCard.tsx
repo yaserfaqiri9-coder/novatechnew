@@ -21,7 +21,6 @@ type MotionCardProps = {
 
 export default function MotionCard({
   poster,
-  indexLabel,
   duplicate,
   registerRef,
 }: MotionCardProps) {
@@ -55,14 +54,9 @@ export default function MotionCard({
         />
       </span>
 
-      <span className={styles.scrim} aria-hidden="true" />
-
       <span className={styles.meta}>
-        <span className={styles.index} aria-hidden="true">
-          {indexLabel}
-        </span>
-        <span className={styles.kicker}>{poster.kicker}</span>
         <span className={`${styles.posterTitle} heavy`}>{poster.title}</span>
+        <span className={styles.kicker}>{poster.kicker}</span>
       </span>
     </Link>
   );
