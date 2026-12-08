@@ -9,3 +9,118 @@
 @media(max-width:900px){.download-layout{grid-template-columns:minmax(0,1fr) 295px;gap:35px}.install-panel{padding:23px}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.shell{width:calc(100% - 36px)}.header-inner{min-height:79px;gap:12px}.brand{font-size:17px;gap:9px}.brand img{width:40px;height:40px}nav{gap:13px;font-size:11px}.intro{padding:47px 0 31px}h1{font-size:34px;letter-spacing:-.7px}.intro .lead{font-size:13px}.app-grid{grid-template-columns:1fr;gap:15px}.app-card{padding:22px}.empty{padding:36px 18px}.empty h2{font-size:17px}.empty p{font-size:12px}footer{margin-top:56px;padding:22px 0;font-size:10px}.breadcrumb{margin:25px 0 30px;font-size:11px;gap:8px}.download-layout{grid-template-columns:1fr;gap:36px}.download-layout h1{font-size:28px}.app-logo.large{width:73px;height:73px}.facts{margin:26px 0}.facts>div{padding:14px 0}.facts dd{font-size:13px}.download-button{font-size:12px;padding-inline:16px;gap:10px}.download-button bdi{padding-inline-start:11px;font-size:10px}.login-panel{margin:46px auto 80px}.login-panel h1{font-size:31px}.admin-heading{align-items:flex-start;flex-direction:column;padding:38px 0 26px;gap:22px}.admin-heading h1,.edit-heading h1{font-size:31px}.admin-heading .button{width:100%}.fields-grid{grid-template-columns:1fr;gap:22px}.wide{grid-column:auto}.form-section{padding:25px 0 29px}.permalink{gap:7px;padding:13px 15px}.permalink a{width:100%;font-size:11px}.form-actions{gap:20px}.form-actions>.button{flex:1}.button{min-height:48px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Typography follows the existing site, rather than a separate download scale.
+   Hero: app/(fa)/about/About.module.css (.heroTitle, .heroLead).
+   Section/card/body/button/meta: components/SitePage.module.css.
+   Keep this after layout breakpoints so mobile uses the site's same scale. */
+body {
+  font-family: IranYekanRegular, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+h1,
+.download-layout h1,
+.login-panel h1,
+.admin-heading h1,
+.edit-heading h1,
+.error-page h1 {
+  font-family: IranYekanRegular, sans-serif;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -.03em;
+}
+h2,
+.empty h2 {
+  font-family: IranYekanRegular, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.7;
+  letter-spacing: normal;
+}
+.install-panel h2,
+.section-label h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: -.02em;
+}
+.app-card h2 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.7;
+}
+.lead,
+.intro .lead,
+.admin-heading .lead,
+.edit-heading .lead {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: normal;
+}
+.empty p {
+  font-size: .98rem;
+  font-weight: 400;
+  line-height: 2.1;
+}
+.eyebrow {
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .02em;
+}
+.button,
+.download-button,
+label,
+.check strong,
+.steps strong {
+  font-family: IranYekanRegular, sans-serif;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.95;
+  letter-spacing: normal;
+}
+input:not([type=checkbox]), select {
+  font-family: IranYekanRegular, sans-serif;
+  font-size: .93rem;
+  font-weight: 400;
+  line-height: 1.9;
+}
+.steps p,
+.section-label p,
+.facts dd,
+.card-meta,
+td {
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.95;
+}
+.help,
+.check small,
+.download-note,
+.integrity,
+.badge,
+.facts dt,
+.breadcrumb,
+.card-foot,
+.permalink,
+th,
+small,
+.button-size,
+.download-button bdi,
+.form-actions>a,
+footer,
+.danger-zone {
+  font-size: .8rem;
+  line-height: 1.9;
+  letter-spacing: normal;
+}
+.badge,
+th { font-weight: 700; }
+nav { font-size: .875rem; line-height: 1.8; }
+.brand { font-size: 1.05rem; line-height: 1.7; }
+.brand small { font-size: .8rem; line-height: 1.8; }
+.button, .download-button { line-height: 1.5; }
