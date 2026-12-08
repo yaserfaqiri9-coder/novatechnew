@@ -20,6 +20,7 @@ export const HOME_LABELS: Record<BreadcrumbLanguage, string> = {
 };
 
 export const ROUTE_LABELS: Readonly<Record<string, string>> = {
+  "/downloads": "اپلیکیشن‌ها و دانلود",
   "/about": "درباره ما",
   "/contact": "تماس با ما",
   "/privacy": "پالیسی محرمیت",

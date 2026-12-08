@@ -188,6 +188,29 @@ class DownloadsTests(unittest.TestCase):
         for path in ['/downloads/../files/test.apk','/downloads/isolated-test/../../files/test.apk','/downloads/%2e%2e/file']:
             self.assertGreaterEqual(self.guest.get(path).status_code,400)
 
+    def test_website_metadata_and_inline_protected_access(self):
+        token=self.create(description='Real administrator description',public='1')
+        self.assertEqual(self.guest.get('/internal/downloads').json['applications'],[])
+        item=self.guest.get('/internal/downloads/isolated-test').json
+        self.assertEqual(item['description'],'Real administrator description')
+        self.assertTrue(item['requires_password'])
+        self.assertFalse(item['unlocked'])
+        for private in ['file','password_hash','client','revision']:
+            self.assertNotIn(private,item)
+        access=self.guest.get('/downloads/isolated-test/access').json
+        self.assertEqual(self.guest.post('/downloads/isolated-test/access',data={'password':'wrong'},headers={'X-CSRF-Token':access['csrf']}).status_code,403)
+        self.assertEqual(self.guest.post('/downloads/isolated-test/access',data={'password':'client-pass'},headers={'X-CSRF-Token':access['csrf']}).status_code,200)
+        cookie=self.guest.get_cookie('novatech_downloads',path='/downloads')
+        website=self.app.test_client(use_cookies=False)
+        self.assertTrue(website.get('/internal/downloads/isolated-test',headers={'Cookie':'novatech_downloads='+cookie.value}).json['unlocked'])
+        fields=dict(csrf=token,name='Isolated test',version='1',channel='final',enabled='1',public='1',clear_password='1',description='Actual app description')
+        self.assertEqual(self.client.post('/downloads/admin/isolated-test',data=fields).status_code,303)
+        catalogue=self.guest.get('/internal/downloads').json['applications']
+        self.assertEqual(len(catalogue),1)
+        self.assertFalse(catalogue[0]['requires_password'])
+        self.assertTrue(catalogue[0]['unlocked'])
+        self.assertEqual(catalogue[0]['description'],'Actual app description')
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

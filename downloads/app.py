@@ -76,6 +76,10 @@ def create_app(config=None):
         CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY, at TEXT NOT NULL, action TEXT NOT NULL, slug TEXT);
         CREATE TABLE IF NOT EXISTS uploads (id TEXT PRIMARY KEY, owner TEXT NOT NULL, total INTEGER NOT NULL, offset INTEGER NOT NULL DEFAULT 0, created REAL NOT NULL);
         """)
+        db.execute("BEGIN IMMEDIATE")
+        if "description" not in {row[1] for row in db.execute("PRAGMA table_info(apps)")}:
+            db.execute("ALTER TABLE apps ADD COLUMN description TEXT NOT NULL DEFAULT ''")
+        db.commit()
 
     def db():
         if "db" not in g:
@@ -164,6 +168,34 @@ def create_app(config=None):
     app.jinja_env.globals.update(csrf=csrf)
     app.jinja_env.filters["filesize"] = lambda size: f"{size / 1024**2:,.1f} MB"
     app.jinja_env.filters["utcdate"] = lambda value: datetime.fromtimestamp(value, timezone.utc).strftime("%Y-%m-%d %H:%M")
+
+    def public_metadata(item):
+        return {key: item[key] for key in ("slug", "name", "version", "channel", "description", "bytes", "release_date", "sha256")} | {
+            "logo": bool(item["logo"]), "requires_password": bool(item["password_hash"]), "unlocked": unlocked(item)}
+
+    # Loopback-only metadata for the actual Next.js website. Nginx never routes
+    # /internal/ to this service. Storage names, client details and hashes of
+    # passwords are never sent to the website/browser.
+    @app.get("/internal/downloads")
+    def website_catalogue():
+        rows = db().execute("SELECT * FROM apps WHERE public=1 AND enabled=1 AND password_hash='' AND (expires IS NULL OR expires>?) ORDER BY release_date DESC", (time.time(),)).fetchall()
+        return {"applications": [public_metadata(dict(row)) for row in rows]}
+
+    @app.get("/internal/downloads/<slug>")
+    def website_application(slug):
+        return public_metadata(active_app(slug))
+
+    @app.route("/downloads/<slug>/access", methods=["GET", "POST"])
+    def website_access(slug):
+        item = active_app(slug)
+        if request.method == "GET":
+            return {"csrf": csrf(), "unlocked": unlocked(item)}
+        rate_limit("password:" + slug, 10)
+        if not item["password_hash"] or check_password_hash(item["password_hash"], request.form.get("password", "")[:256]):
+            session.permanent = True
+            session["grant"] = [slug, item["revision"]]
+            return {"unlocked": True}
+        return {"error": "رمز عبور درست نیست."}, 403
 
     @app.get("/downloads")
     @app.get("/downloads/")
@@ -385,6 +417,9 @@ def create_app(config=None):
         try:
             name, version = request.form.get("name", "").strip(), request.form.get("version", "").strip()
             client = request.form.get("client", "").strip()
+            description = request.form.get("description", "").strip()
+            if len(description) > 3000:
+                raise ValueError("توضیحات اپلیکیشن باید حداکثر ۳۰۰۰ کاراکتر باشد.")
             if not name or len(name) > 120 or not version or len(version) > 40 or len(client) > 160:
                 raise ValueError("نام، نسخه و نام مشتری را بررسی کنید.")
             channel = request.form.get("channel")
@@ -425,7 +460,7 @@ def create_app(config=None):
                 created.append(root / "logos" / logo_file)
             if request.form.get("clear_logo"):
                 logo_file = ""
-            values = dict(slug=slug, name=name, version=version, channel=channel, client=client,
+            values = dict(slug=slug, name=name, version=version, channel=channel, client=client, description=description,
                 public=int(bool(request.form.get("public"))), enabled=int(bool(request.form.get("enabled"))),
                 expires=expires, password_hash=password_hash, revision=secrets.token_hex(16),
                 file=file, logo=logo_file, bytes=size, sha256=digest, release_date=release_date)
@@ -448,7 +483,7 @@ def create_app(config=None):
         except (ValueError, sqlite3.IntegrityError) as error:
             flash("این شناسه لینک قبلاً استفاده شده است." if isinstance(error, sqlite3.IntegrityError) else str(error), "error")
             # Never render submitted passwords back into HTML.
-            item = dict(old or {}) | {key: request.form.get(key, "") for key in ("name", "version", "client", "channel", "slug")}
+            item = dict(old or {}) | {key: request.form.get(key, "") for key in ("name", "version", "client", "channel", "slug", "description")}
             item["expires_input"] = request.form.get("expires", "")
             item["enabled"] = bool(request.form.get("enabled"))
             item["public"] = bool(request.form.get("public"))
